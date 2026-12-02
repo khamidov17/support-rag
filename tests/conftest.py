@@ -1,21 +1,33 @@
 import os
 
-import psycopg
-import pytest
-from pgvector.psycopg import register_vector
+# Point the app settings at the test database before anything imports them.
+os.environ["DATABASE_URL"] = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql://support:support@localhost:5432/support_rag_test"
+)
 
-from support_rag import db
-from support_rag.embeddings import FakeEmbedder
-from support_rag.llm import FakeLLM
+import psycopg  # noqa: E402
+import pytest  # noqa: E402
+from pgvector.psycopg import register_vector  # noqa: E402
+
+from support_rag import db  # noqa: E402
+from support_rag.embeddings import FakeEmbedder  # noqa: E402
+from support_rag.llm import FakeLLM  # noqa: E402
 
 TEST_DB_URL = os.environ.get(
-    "DATABASE_URL", "postgresql://support:support@localhost:5432/support_rag"
+    "TEST_DATABASE_URL", "postgresql://support:support@localhost:5432/support_rag_test"
 )
 
 
 @pytest.fixture(scope="session")
 def database_url() -> str:
-    """Migrated Postgres (compose db locally, service container in CI)."""
+    """Migrated Postgres (compose db locally, service container in CI).
+
+    Tests TRUNCATE tables, so they only ever run against a database whose
+    name ends in ``_test``; this protects the dev database from being wiped.
+    """
+    db_name = TEST_DB_URL.rsplit("/", 1)[-1].split("?", 1)[0]
+    if not db_name.endswith("_test"):
+        pytest.exit(f"Refusing to run tests against non-test database {db_name!r}", returncode=2)
     try:
         db.migrate(TEST_DB_URL)
     except psycopg.OperationalError as e:
