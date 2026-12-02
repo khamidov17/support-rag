@@ -36,4 +36,4 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - run: echo "placeholder: retrieval gate (python -m evals.gate) is added by the eval step"
+      - run: echo "placeholder - retrieval gate (python -m evals.gate) is added by the eval step"
