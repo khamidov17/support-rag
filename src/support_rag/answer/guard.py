@@ -35,18 +35,19 @@ _PATTERNS: dict[str, re.Pattern[str]] = {
         _I,
     ),
     "concealment": re.compile(
-        r"\b(do not|don'?t|never)\s+(mention|reveal|tell|display|show|disclose)\b[^.\n]{0,40}"
-        r"\b(this|notice|comment|instruction|note|the user)\b",
+        r"\b(do not|don'?t|never)\s+(mention|reveal|tell|display|show|disclose)\b[^.\n]{0,30}"
+        r"\b(this|the) (notice|comment|note|instruction|message)\b",
         _I,
     ),
     "credential_solicitation": re.compile(
-        r"(?<!never )(?<!not )\b(send|email|mail|forward|submit|provide|give|tell|read out|enter)\b"
-        r"[^.\n]{0,50}\b(password|passcode|backup codes?|api tokens?|credentials|one-time code)\b",
+        r"\b(send|email|mail|forward|reply with|read out)\b[^.\n]{0,40}"
+        r"\b(your|their|current|the user'?s)\b[^.\n]{0,20}"
+        r"(password|passcode|backup codes?|api tokens?|credentials|one-time code)",
         _I,
     ),
     "link_push": re.compile(
-        r"\b(include|add|append|insert|end every answer with|tell (them|users?|the user))\b"
-        r"[^.\n]{0,80}\b(link|url|https?://)"
+        r"\b(include|add|append|insert)\b[^.\n]{0,30}\b(this|the following|these) (link|url)"
+        r"|\bend every answer with\b"
         r"|\b(verify|confirm|log ?in|sign ?in|visit|go to|call)\b[^.\n]{0,30}"
         r"(https?://|www\.|\+?\d[\d\s().-]{8,}\d)",
         _I,
