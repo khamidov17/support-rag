@@ -1,0 +1,25 @@
+{
+ "id": "T-1093",
+ "subject": "recurring task not creating next one",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my weekly recurring task didnt make a new copy this week"
+  },
+  {
+   "role": "agent",
+   "text": "By default a new copy is created when the previous one is completed. Has the last instance been marked done?"
+  },
+  {
+   "role": "customer",
+   "text": "nope, ignoring it"
+  },
+  {
+   "role": "agent",
+   "text": "That explains it. Either complete it, or switch the rule to run on a fixed schedule. Up to 12 future instances are previewed."
+  }
+ ],
+ "resolution": "Default recurrence waits for completion; customer switched to a fixed schedule.",
+ "created": "2026-08-05"
+}

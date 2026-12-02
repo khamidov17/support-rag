@@ -1,0 +1,29 @@
+{
+  "id": "T-1011",
+  "subject": "Slack import missing some files",
+  "category": "integrations",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "we imported our slack export (Admin > Data > Import) and it finished but a few messages only say [file too large]. why?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Do you know roughly how big those attachments were in Slack?"
+    },
+    {
+      "role": "customer",
+      "text": "some were screen recordings, 150-300 MB"
+    },
+    {
+      "role": "agent",
+      "text": "The Slack import skips messages' attachments that are over 100 MB. The message text is still imported, and a placeholder \"[file too large]\" appears instead of the file. You can upload those files again by hand within your plan's file size limit."
+    },
+    {
+      "role": "customer",
+      "text": "makes sense, will re-upload the videos. thanks"
+    }
+  ],
+  "resolution": "Messages showed \"[file too large]\" because the Slack import skips attachments over 100 MB while still importing the message text. The files can be re-uploaded manually.",
+  "created": "2026-05-06"
+}

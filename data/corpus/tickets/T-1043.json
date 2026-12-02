@@ -1,0 +1,29 @@
+{
+ "id": "T-1043",
+ "subject": "webhook endpoint got disabled",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our outgoing webhook for task.completed stopped getting events. in the settings its disabled"
+  },
+  {
+   "role": "agent",
+   "text": "Endpoints are auto-disabled after 50 consecutive failures. Your receiver must reply 2xx within 10 seconds. Do you know if it was down or slow?"
+  },
+  {
+   "role": "customer",
+   "text": "yeah we deployed and it was timing out for a while"
+  },
+  {
+   "role": "agent",
+   "text": "That fits. We retry 5 times (1 minute, 5 minutes, 30 minutes, 2 hours, 12 hours) but after 50 consecutive failures it's disabled. Fix the receiver, make it respond quickly (process work asynchronously), then re-enable the endpoint."
+  },
+  {
+   "role": "customer",
+   "text": "re-enabled, events are flowing"
+  }
+ ],
+ "resolution": "Receiver timeouts caused 50 consecutive failures and auto-disable; fixing response time and re-enabling restored delivery.",
+ "created": "2026-07-14"
+}

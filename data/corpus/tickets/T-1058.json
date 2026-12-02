@@ -1,0 +1,25 @@
+{
+ "id": "T-1058",
+ "subject": "refund for annual plan",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we bought annual Business 9 days ago by mistake, can we get our money back?"
+  },
+  {
+   "role": "agent",
+   "text": "Annual plans are refundable in full within 14 days of the first purchase or a renewal, so you're within the window. Please email billing@relayapp.com from the Owner or Billing Admin account."
+  },
+  {
+   "role": "customer",
+   "text": "ok sent. how long til the money comes back"
+  },
+  {
+   "role": "agent",
+   "text": "Refunds go back to the original payment method in 5 to 10 business days after approval."
+  }
+ ],
+ "resolution": "Annual purchase was inside the 14-day window so a full refund was approved to the original payment method in 5 to 10 business days.",
+ "created": "2026-08-12"
+}

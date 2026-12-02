@@ -1,0 +1,29 @@
+{
+ "id": "T-1018",
+ "subject": "getting 429 RLY-RATE-429 but barely making any calls",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my script gets {\"error\": {\"code\": \"RLY-RATE-429\"...}} but I do like 5 requests a minute. Free plan limit is 60 so wtf"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Could you tell me whether other people in your office use Relay API tokens, and whether you share an internet connection (NAT)?"
+  },
+  {
+   "role": "customer",
+   "text": "yeah we have like 6 devs on the office wifi all with free workspace tokens"
+  },
+  {
+   "role": "agent",
+   "text": "That explains it. For tokens created on Free, the rate limit is also applied per IP address, so everyone behind a shared NAT/office IP shares the budget. Fix: use separate tokens (and ideally separate IPs), or upgrade, since on Team and up the limit is per token only (Team 300 per minute). Check the Retry-After header too."
+  },
+  {
+   "role": "customer",
+   "text": "upgrading to Team, thanks"
+  }
+ ],
+ "resolution": "API 429s despite low usage came from the per-IP limit that also applies to tokens created on Free, with a shared office IP. Use separate tokens or upgrade to Team or higher, where limits are per token only.",
+ "created": "2026-08-03"
+}

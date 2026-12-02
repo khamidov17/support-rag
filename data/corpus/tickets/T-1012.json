@@ -1,0 +1,29 @@
+{
+  "id": "T-1012",
+  "subject": "Webhook signature never matches",
+  "category": "api",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "verifying X-Relay-Signature on our endpoint always fails. using the signing secret from the webhook settings, HMAC-SHA256 like the docs say"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Can you tell me what exactly you hash? E.g. the parsed JSON body or the raw request?"
+    },
+    {
+      "role": "customer",
+      "text": "we parse the JSON with express then JSON.stringify(req.body) and hash that"
+    },
+    {
+      "role": "agent",
+      "text": "That's the cause. The signature mismatch happens because the receiver re-serialised the JSON. Compute the HMAC-SHA256 over the raw request body bytes exactly as received (e.g. express.raw or a verify callback that saves the raw buffer). Also remember to reply 2xx within 10 seconds."
+    },
+    {
+      "role": "customer",
+      "text": "using the raw buffer now and signatures match. thx!"
+    }
+  ],
+  "resolution": "Webhook signatures mismatched because the receiver re-serialised the JSON. Computing the HMAC over the raw request body bytes fixed it.",
+  "created": "2026-07-29"
+}

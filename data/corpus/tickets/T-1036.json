@@ -1,0 +1,25 @@
+{
+ "id": "T-1036",
+ "subject": "account locked RLY-AUTH-423",
+ "category": "troubleshooting",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "it says RLY-AUTH-423 and I cant sign in. I swear my password is right"
+  },
+  {
+   "role": "agent",
+   "text": "That code means the account is locked after 10 failed sign-in attempts. The lock lasts 15 minutes. Do you sign in with a password or via SSO?"
+  },
+  {
+   "role": "customer",
+   "text": "password. i think my phone kept retrying old pass"
+  },
+  {
+   "role": "agent",
+   "text": "That would do it. Wait 15 minutes, update the saved password on your phone, then sign in. If you're unsure of the password, use the reset link (valid 60 minutes, sent from notifications@mail.relayapp.com). Passwords need at least 10 characters."
+  }
+ ],
+ "resolution": "Repeated failed attempts from an old saved password locked the account for 15 minutes; waiting and updating the password fixed it.",
+ "created": "2026-04-29"
+}

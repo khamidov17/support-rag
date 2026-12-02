@@ -1,0 +1,25 @@
+{
+ "id": "T-1051",
+ "subject": "Upgrading Team to Business mid month",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hi, we're on Team monthly and want to move to Business today. will we be charged the full $15 per seat again or what? we're in the middle of the cycle"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Upgrades take effect immediately, and you're only charged the difference prorated by day for the rest of your current cycle, so no double charge. Go to Settings & admin > Billing > Plan to switch (Owners and Billing Admins only)."
+  },
+  {
+   "role": "customer",
+   "text": "ok great, and the new features like audit log are on right away?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, since the upgrade is immediate, Business features such as the audit log (kept 1 year) and SAML SSO are available as soon as the change goes through."
+  }
+ ],
+ "resolution": "Customer upgraded Team to Business; upgrade is immediate with the price difference prorated by day for the rest of the cycle.",
+ "created": "2026-02-10"
+}

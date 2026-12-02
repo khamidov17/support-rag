@@ -1,0 +1,25 @@
+{
+ "id": "T-1089",
+ "subject": "rename workspace url again",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "changed our slug yesterday and typo'd it. changing again says no"
+  },
+  {
+   "role": "agent",
+   "text": "The workspace URL can only be changed once every 30 days. The old URL redirects for 90 days. The slug must be 3-30 characters of lowercase letters, numbers and hyphens."
+  },
+  {
+   "role": "customer",
+   "text": "so we wait a month?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, you'll be able to change it again 30 days after the last change, at Settings & admin > Overview."
+  }
+ ],
+ "resolution": "Slug changes are limited to once per 30 days; customer must wait.",
+ "created": "2026-06-17"
+}

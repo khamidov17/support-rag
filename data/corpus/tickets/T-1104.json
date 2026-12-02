@@ -1,0 +1,29 @@
+{
+ "id": "T-1104",
+ "subject": "Lost phone, how do I get into 2FA",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "got a new phone and the old one is gone, cant log in because of 2fa code. help"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that! Do you still have the 10 backup codes you were shown when you set up two-factor?"
+  },
+  {
+   "role": "customer",
+   "text": "no i didnt save them"
+  },
+  {
+   "role": "agent",
+   "text": "In that case a workspace Owner or Admin can reset 2FA for you. Is this a company workspace? If yes, ask your admin to do it. Once in, go to Preferences > Account security > Two-factor authentication and set up an authenticator app or security key again, and save the new backup codes. Note SMS isn't supported."
+  },
+  {
+   "role": "customer",
+   "text": "yes company one, my admin did it, im in now thanks"
+  }
+ ],
+ "resolution": "Workspace admin reset the member's 2FA; the member re-enrolled an authenticator app and saved new backup codes.",
+ "created": "2026-03-19"
+}

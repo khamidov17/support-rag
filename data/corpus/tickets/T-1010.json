@@ -1,0 +1,29 @@
+{
+  "id": "T-1010",
+  "subject": "Big uploads hang at 99%",
+  "category": "troubleshooting",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "uploading a 1.4 GB video to a channel (we're on Business) gets to 99% and just sits there forever. only happens on the corporate VPN"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Business allows files up to 2 GB, so the size itself is fine. Do smaller files under 1 GB upload OK, and are you getting any error code like RLY-FILE-413?"
+    },
+    {
+      "role": "customer",
+      "text": "small files are fine, no error code, just stuck"
+    },
+    {
+      "role": "agent",
+      "text": "Uploads of files over 1 GB getting stuck at 99% over a corporate VPN is a known issue. Workaround: use the desktop app, or turn off VPN split-tunnel inspection. A server fix rolls out on 2026-08-20, after which it should work normally."
+    },
+    {
+      "role": "customer",
+      "text": "desktop app worked, thanks. will retry after the 20th"
+    }
+  ],
+  "resolution": "Uploads over 1 GB stuck at 99% over a corporate VPN. Using the desktop app or turning off VPN split-tunnel inspection works around it; the server fix rolled out 2026-08-20.",
+  "created": "2026-08-14"
+}

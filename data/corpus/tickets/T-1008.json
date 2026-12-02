@@ -1,0 +1,29 @@
+{
+  "id": "T-1008",
+  "subject": "Emoji reactions don't show on my Mac",
+  "category": "troubleshooting",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "I can't see emoji reactions on messages in the web app, my coworkers see them fine. Safari on an older macbook"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Which Safari version are you on (Safari > About Safari)? Relay supports the latest 2 versions of Safari."
+    },
+    {
+      "role": "customer",
+      "text": "16.0"
+    },
+    {
+      "role": "agent",
+      "text": "That explains it: emoji reactions don't show in Safari 16.0. Update to Safari 16.4 or newer and reload the page. You can also use Chrome, Edge or Firefox in the meantime."
+    },
+    {
+      "role": "customer",
+      "text": "updated to 16.4 and reactions show now, ty"
+    }
+  ],
+  "resolution": "Reactions did not show in Safari 16.0. Updating to Safari 16.4 or newer fixed it.",
+  "created": "2026-02-17"
+}

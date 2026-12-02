@@ -1,0 +1,25 @@
+{
+ "id": "T-1050",
+ "subject": "RLY-SYNC-503 error",
+ "category": "troubleshooting",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "seeing RLY-SYNC-503, messages arent loading"
+  },
+  {
+   "role": "agent",
+   "text": "That's the sync service being unavailable. Check status.relayapp.com, and retry in a minute. Also do a hard reload (Ctrl/Cmd+Shift+R)."
+  },
+  {
+   "role": "customer",
+   "text": "status page showed an incident. after a few minutes ok again"
+  },
+  {
+   "role": "agent",
+   "text": "Glad it's back."
+  }
+ ],
+ "resolution": "Temporary sync outage (RLY-SYNC-503); resolved after the incident cleared and a hard reload.",
+ "created": "2026-11-10"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "T-1023",
+ "subject": "timeline view is empty / tasks missing",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my project timeline only shows like 4 tasks but the project has 40. where are the rest??"
+  },
+  {
+   "role": "agent",
+   "text": "Do the missing tasks have a start date set, or only a due date?"
+  },
+  {
+   "role": "customer",
+   "text": "only due dates i think"
+  },
+  {
+   "role": "agent",
+   "text": "I checked the Timeline docs and they don't mention this, but in practice the Timeline view hides tasks that lack a start date (it needs both a start date and a due date). Please set a start date on them. To do it in bulk: open List view, select all, then choose Set start date. Timeline is available on Team and up."
+  },
+  {
+   "role": "customer",
+   "text": "bulk set start date worked, all 40 show now"
+  }
+ ],
+ "resolution": "Timeline hides tasks without a start date. Setting start dates in bulk via List view > select all > Set start date made them appear.",
+ "created": "2026-06-12"
+}

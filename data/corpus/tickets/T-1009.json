@@ -1,0 +1,29 @@
+{
+  "id": "T-1009",
+  "subject": "Echo in huddles with my bluetooth headset",
+  "category": "messaging",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "every huddle I join from my macbook with airpods max has horrible echo, everyone hears themselves back"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that! Are you using the desktop app or the browser, and what is the Microphone set to in the huddle settings?"
+    },
+    {
+      "role": "customer",
+      "text": "desktop 6.2.1. microphone says Default"
+    },
+    {
+      "role": "agent",
+      "text": "With Bluetooth headsets on macOS that is a known cause of echo. In huddle settings, set Microphone to your headset explicitly (not \"Default\"), and turn off \"Echo cancellation boost\"."
+    },
+    {
+      "role": "customer",
+      "text": "did both, echo is gone. thanks!"
+    }
+  ],
+  "resolution": "Echo with a Bluetooth headset on macOS was fixed by setting the huddle Microphone to the headset instead of \"Default\" and turning off \"Echo cancellation boost\".",
+  "created": "2026-09-02"
+}

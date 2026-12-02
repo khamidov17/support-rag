@@ -1,0 +1,25 @@
+{
+ "id": "T-1078",
+ "subject": "invite link says expired",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I invited a new hire 3 weeks ago and she says the invite is expired. help??"
+  },
+  {
+   "role": "agent",
+   "text": "Email invites expire after 14 days, so that's what happened. An Admin can simply send a fresh invite from Settings & admin > Members."
+  },
+  {
+   "role": "customer",
+   "text": "ok but can I just post a link in #general instead"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, you can use the shareable invite link at Admin > Members > Invite link. It's valid for 7 days and up to 100 uses, and you can restrict it to a verified email domain, which I'd recommend before posting it widely."
+  }
+ ],
+ "resolution": "Email invite had passed its 14-day expiry; a new invite or the 7-day shareable link fixes it.",
+ "created": "2026-02-19"
+}

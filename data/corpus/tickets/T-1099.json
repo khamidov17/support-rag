@@ -1,0 +1,25 @@
+{
+ "id": "T-1099",
+ "subject": "SCIM stopped syncing",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our scim stopped syncing"
+  },
+  {
+   "role": "agent",
+   "text": "SCIM tokens are valid 365 days. Was it set up about a year ago? You can generate a new one at Admin > Security > Provisioning."
+  },
+  {
+   "role": "customer",
+   "text": "yes exactly a year"
+  },
+  {
+   "role": "agent",
+   "text": "Update it in your IdP; changes are applied within 5 minutes after."
+  }
+ ],
+ "resolution": "Expired SCIM token replaced under Admin > Security > Provisioning.",
+ "created": "2026-11-04"
+}

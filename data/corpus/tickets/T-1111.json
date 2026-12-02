@@ -1,0 +1,25 @@
+{
+ "id": "T-1111",
+ "subject": "CSV import rejected rows",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "imported a csv of 6000 tasks and it only did part? or nothing"
+  },
+  {
+   "role": "agent",
+   "text": "CSV import accepts a maximum of 5,000 rows and 10 MB per file. Split your file into two files under those limits. The only required column is Title; optional ones are Assignee (email), Due date, Priority and Labels."
+  },
+  {
+   "role": "customer",
+   "text": "ok split in 2. what format for dates?"
+  },
+  {
+   "role": "agent",
+   "text": "Use YYYY-MM-DD for Due date. Import via Project > ... > Import CSV."
+  }
+ ],
+ "resolution": "File exceeded the 5,000 row limit; splitting into two files fixed the import.",
+ "created": "2026-07-01"
+}

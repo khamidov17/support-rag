@@ -1,0 +1,21 @@
+{
+ "id": "T-1069",
+ "subject": "how to search by person",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "is there a way to search only messages from my boss in one channel"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, use the global search bar with filters: from:@name in:#channel. You can add has:file, before:YYYY-MM-DD and after:YYYY-MM-DD too."
+  },
+  {
+   "role": "customer",
+   "text": "perfect"
+  }
+ ],
+ "resolution": "Use search filters like from:@name in:#channel to narrow results.",
+ "created": "2026-03-12"
+}

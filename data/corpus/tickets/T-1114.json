@@ -1,0 +1,25 @@
+{
+ "id": "T-1114",
+ "subject": "How do I change workspace URL",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we rebranded, need new workspace url. how?"
+  },
+  {
+   "role": "agent",
+   "text": "Go to Settings & admin and edit the workspace URL (slug). It must be 3-30 characters using lowercase letters, numbers and hyphens. You can change it once every 30 days."
+  },
+  {
+   "role": "customer",
+   "text": "will old links break"
+  },
+  {
+   "role": "agent",
+   "text": "No, the old URL redirects for 90 days, so tell your team to update bookmarks in that time."
+  }
+ ],
+ "resolution": "Explained how to change the slug (3-30 chars, once per 30 days) and that the old URL redirects for 90 days.",
+ "created": "2026-08-11"
+}

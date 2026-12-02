@@ -1,0 +1,29 @@
+{
+ "id": "T-1062",
+ "subject": "payment declined RLY-BILL-402",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "red banner at top says payment failed, code RLY-BILL-402"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-BILL-402 means the card was declined. We automatically retry 1, 3 and 5 days after the first failure. You can update the card now at Settings & admin > Billing > Payment method."
+  },
+  {
+   "role": "customer",
+   "text": "what if I don't get to it?"
+  },
+  {
+   "role": "agent",
+   "text": "If it's still unpaid 7 days after the first failure the workspace becomes read-only, and at 30 days it moves to Free. Updating the card avoids that."
+  },
+  {
+   "role": "customer",
+   "text": "updated, thanks"
+  }
+ ],
+ "resolution": "Declined card (RLY-BILL-402) was replaced under Billing > Payment method before the 7-day read-only cutoff.",
+ "created": "2026-10-05"
+}

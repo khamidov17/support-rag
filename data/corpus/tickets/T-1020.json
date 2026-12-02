@@ -1,0 +1,29 @@
+{
+ "id": "T-1020",
+ "subject": "Do you have a nonprofit discount?",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hello, we are a registered nonprofit and are thinking of the Team annual plan. any discounts for nonprofits?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes! Relay offers a nonprofit and education discount: 30% off Team and Business annual plans for verified nonprofits and schools."
+  },
+  {
+   "role": "customer",
+   "text": "great how do I apply it in the billing page?"
+  },
+  {
+   "role": "agent",
+   "text": "It can't be applied in the UI. Reply to billing@relayapp.com with proof of your nonprofit status, and the discount applies from your next invoice."
+  },
+  {
+   "role": "customer",
+   "text": "ok will email them today"
+  }
+ ],
+ "resolution": "Verified nonprofits and schools get 30% off Team/Business annual plans. It cannot be applied in the UI; email billing with proof and it applies from the next invoice.",
+ "created": "2026-02-19"
+}

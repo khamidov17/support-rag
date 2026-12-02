@@ -1,0 +1,25 @@
+{
+ "id": "T-1066",
+ "subject": "trial ending soon what happens",
+ "category": "getting-started",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our free trial ends in 2 days, do I need to add a credit card"
+  },
+  {
+   "role": "agent",
+   "text": "The 14-day Business trial needs no credit card. When it ends, the workspace moves to Free unless you choose a plan."
+  },
+  {
+   "role": "customer",
+   "text": "and if we go to free we lose stuff?"
+  },
+  {
+   "role": "agent",
+   "text": "On Free, messages older than 90 days become hidden but are kept for 60 days, and limits like 15 members and 3 private channels apply. Upgrading within 60 days restores hidden messages."
+  }
+ ],
+ "resolution": "Trial needs no card; without choosing a plan the workspace moves to Free, with hidden history restorable within 60 days.",
+ "created": "2026-01-30"
+}

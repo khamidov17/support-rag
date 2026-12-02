@@ -1,0 +1,25 @@
+{
+ "id": "T-1040",
+ "subject": "exporting data on team plan",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I exported all data but private channels are missing. why"
+  },
+  {
+   "role": "agent",
+   "text": "On the Team plan a full export covers public channels. Private channels are included from Business, and Enterprise also includes DMs. Exports are at Admin > Data > Export (Owners/Admins only) as JSON plus attachments in a ZIP."
+  },
+  {
+   "role": "customer",
+   "text": "ok and the link? it says expired"
+  },
+  {
+   "role": "agent",
+   "text": "The download link is emailed and is valid for 7 days. Just start a new export. For workspaces over 10 GB it can take up to 24 hours."
+  }
+ ],
+ "resolution": "Team exports only include public channels, and download links last 7 days; re-ran the export.",
+ "created": "2026-06-09"
+}

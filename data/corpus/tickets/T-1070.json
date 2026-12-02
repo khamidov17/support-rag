@@ -1,0 +1,25 @@
+{
+ "id": "T-1070",
+ "subject": "locked out RLY-AUTH-403",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "RLY-AUTH-403 when I work from home, office is fine"
+  },
+  {
+   "role": "agent",
+   "text": "That error means your IP isn't allowed by the workspace IP allowlist (Enterprise). Your home IP isn't in the list."
+  },
+  {
+   "role": "customer",
+   "text": "who fixes that"
+  },
+  {
+   "role": "agent",
+   "text": "An Owner or Admin can add ranges at Admin > Security > IP allowlist (up to 100 CIDR ranges). Or use the company VPN."
+  }
+ ],
+ "resolution": "Home IP was outside the IP allowlist; an admin must add the range or the user connects via VPN.",
+ "created": "2026-09-23"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1045",
+ "subject": "how to search messages from one person",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "need to find what dave said about the launch in march"
+  },
+  {
+   "role": "agent",
+   "text": "Use the global search bar with operators: from:@dave, in:#channel, has:file, after:YYYY-MM-DD and before:YYYY-MM-DD. For example: launch from:@dave after:2026-03-01 before:2026-03-31."
+  },
+  {
+   "role": "customer",
+   "text": "works, thanks. is there a limit on history?"
+  },
+  {
+   "role": "agent",
+   "text": "On Free, searchable history is the last 90 days; paid plans are unlimited."
+  }
+ ],
+ "resolution": "Used from:@name with after:/before: date operators in global search.",
+ "created": "2026-08-05"
+}

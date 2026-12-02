@@ -1,0 +1,25 @@
+{
+ "id": "T-1116",
+ "subject": "Guest cant see channel",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "added a client as guest but they see nothing"
+  },
+  {
+   "role": "agent",
+   "text": "Guests only see channels they're invited to and have no member directory. Did you add them to a channel? On Business, a guest can be in up to 5 channels; on Team, guests are single-channel with up to 10 allowed."
+  },
+  {
+   "role": "customer",
+   "text": "we're on Team, i didnt add to any channel"
+  },
+  {
+   "role": "agent",
+   "text": "Add the guest to their one channel and they'll see it. Remember guest invites expire after 7 days, so resend if it lapsed."
+  }
+ ],
+ "resolution": "Guest had not been added to a channel; adding them to their single channel fixed it.",
+ "created": "2026-09-09"
+}

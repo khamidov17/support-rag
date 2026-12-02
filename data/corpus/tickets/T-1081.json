@@ -1,0 +1,25 @@
+{
+ "id": "T-1081",
+ "subject": "refund for annual plan bought by mistake",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "We bought Team annual 9 days ago but picked the wrong plan. Can we get a refund?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, annual plans are refundable in full within 14 days of the first purchase or a renewal, so you're inside the window. Please email billing@relayapp.com from the billing contact address with your workspace URL."
+  },
+  {
+   "role": "customer",
+   "text": "and how long until the money is back?"
+  },
+  {
+   "role": "agent",
+   "text": "Refunds go back to the original payment method in 5 to 10 business days after approval."
+  }
+ ],
+ "resolution": "Annual purchase was within the 14-day window; full refund requested via billing@relayapp.com, arriving in 5 to 10 business days.",
+ "created": "2026-03-25"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1046",
+ "subject": "rename workspace url",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we rebranded, want to change acme-old.relayapp.com"
+  },
+  {
+   "role": "agent",
+   "text": "You can change the slug in Settings & admin > Overview. It must be 3-30 characters of lowercase letters, numbers and hyphens, and can be changed once every 30 days. The old URL redirects for 90 days."
+  },
+  {
+   "role": "customer",
+   "text": "so bookmarks still work for a while?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, for 90 days. Share the new URL with your team in that time."
+  }
+ ],
+ "resolution": "Explained the slug rules and that the old URL redirects for 90 days.",
+ "created": "2026-08-18"
+}

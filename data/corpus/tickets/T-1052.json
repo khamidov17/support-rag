@@ -1,0 +1,25 @@
+{
+ "id": "T-1052",
+ "subject": "lost my phone, cant get 2FA code",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my phone died and i got a new one, now i cant log in because of the 2FA code. help!!"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that! Do you still have the 10 backup codes that were shown when you set up two-factor? Each one is single-use and works in place of the authenticator code."
+  },
+  {
+   "role": "customer",
+   "text": "yes i saved them in my password manager, found them. it worked"
+  },
+  {
+   "role": "agent",
+   "text": "Great. Once you're in, go to Preferences > Account security > Two-factor authentication and set up your authenticator app on the new phone. Note that SMS isn't supported, only authenticator apps or security keys. If you ever lose both, a workspace Owner/Admin can reset 2FA for you."
+  }
+ ],
+ "resolution": "Customer signed in with a saved single-use backup code and was advised to re-enrol an authenticator app on the new phone.",
+ "created": "2026-03-03"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "T-1100",
+ "subject": "removed members but still billed",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we removed 5 people mid-month but invoice still shows same seats"
+  },
+  {
+   "role": "agent",
+   "text": "Removing members lowers the seat count at the next renewal, with no credit for the current cycle. Guests and deactivated members don't use seats."
+  },
+  {
+   "role": "customer",
+   "text": "ok understood"
+  }
+ ],
+ "resolution": "Seat reduction applies at next renewal; no credit mid-cycle.",
+ "created": "2026-11-20"
+}

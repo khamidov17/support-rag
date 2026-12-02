@@ -1,0 +1,29 @@
+{
+ "id": "T-1105",
+ "subject": "SAML error RLY-SSO-1007",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "Setting up Okta SSO and test login gives RLY-SSO-1007. we are on Business"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-SSO-1007 means the email domain hasn't been verified. Have you added the DNS TXT record (relay-verify=<token>) for your domain?"
+  },
+  {
+   "role": "customer",
+   "text": "added it this morning, about 2 hours ago"
+  },
+  {
+   "role": "agent",
+   "text": "DNS propagation can take up to 48 hours, so it may not be visible yet. Once verified under Admin > Security > Single sign-on, run the test again. Also double check the NameID is set to the user's email, the ACS URL is https://auth.relayapp.com/saml/acs/<workspace-id> and Entity ID is urn:relay:<workspace-slug>."
+  },
+  {
+   "role": "customer",
+   "text": "ok verified next day and test passed"
+  }
+ ],
+ "resolution": "Domain TXT record had not propagated yet; after verification completed the SAML test passed.",
+ "created": "2026-04-08"
+}

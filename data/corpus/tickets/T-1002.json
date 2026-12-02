@@ -1,0 +1,29 @@
+{
+  "id": "T-1002",
+  "subject": "White screen on desktop app after update",
+  "category": "troubleshooting",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "Updated the desktop app to 6.2.0 on my windows 11 laptop and now I just get a blank white window when I open it. reinstalled once, same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that! Does the white screen happen right away, and have you tried Help > Clear cache and restart? If the window is blank you may not be able to reach the menu, so tell me what you see."
+    },
+    {
+      "role": "customer",
+      "text": "menu is not reachable, its just white. no error"
+    },
+    {
+      "role": "agent",
+      "text": "Understood. This is a known problem with desktop 6.2.0 on Windows: white screen after updating. Close Relay completely, delete the folder %APPDATA%\\Relay\\GPUCache, then start Relay again. It is fixed in 6.2.1, so please update once you're in."
+    },
+    {
+      "role": "customer",
+      "text": "deleted GPUCache and it opens normally now. will update to 6.2.1, thanks"
+    }
+  ],
+  "resolution": "Desktop 6.2.0 on Windows showed a white screen after updating. Deleting %APPDATA%\\Relay\\GPUCache and restarting fixed it; the issue is fixed in 6.2.1.",
+  "created": "2026-03-09"
+}

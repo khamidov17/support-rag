@@ -1,0 +1,25 @@
+{
+ "id": "T-1077",
+ "subject": "lost my phone, cant get 2FA code",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "got a new phone and the old one is dead. cant log in, it keeps asking for the code from my authenticator app"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that! When you set up two-factor, Relay gave you 10 single-use backup codes. Do you still have them saved anywhere?"
+  },
+  {
+   "role": "customer",
+   "text": "oh yes i saved them in my password manager. found them"
+  },
+  {
+   "role": "agent",
+   "text": "Great, enter one of those at the sign-in prompt. Once you're in, go to Preferences > Account security > Two-factor authentication and set up the authenticator on your new phone. If you hadn't had the codes, a workspace Owner or Admin could have reset 2FA for you."
+  }
+ ],
+ "resolution": "Customer signed in with a backup code and re-registered their authenticator under Preferences > Account security.",
+ "created": "2026-02-11"
+}

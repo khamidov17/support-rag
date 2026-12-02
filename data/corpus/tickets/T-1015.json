@@ -1,0 +1,29 @@
+{
+ "id": "T-1015",
+ "subject": "GitHub PR links stopped posting after we renamed workspace",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we changed our workspace URL last week (slug) and since then github PR updates no longer show in our dev channel. nothing else changed"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Changing the workspace URL is the likely cause. After the workspace URL changes, the GitHub integration stops posting. The old URL still redirects for 90 days, but the integration connection doesn't follow it. Can you check Settings & admin > Integrations > GitHub to see what it shows?"
+  },
+  {
+   "role": "customer",
+   "text": "it says connected but nothing comes through"
+  },
+  {
+   "role": "agent",
+   "text": "Please disconnect and reconnect GitHub: Settings & admin > Integrations > GitHub > Disconnect, then Connect again. Note you'll need GitHub org owner approval again. Task keys like RLY-142 should link to PRs afterwards."
+  },
+  {
+   "role": "customer",
+   "text": "did that, got our org owner to approve, PRs are posting again. thx"
+  }
+ ],
+ "resolution": "After a workspace URL change, the GitHub integration stops posting. Disconnecting and reconnecting GitHub restored it.",
+ "created": "2026-04-22"
+}

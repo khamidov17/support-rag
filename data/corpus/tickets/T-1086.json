@@ -1,0 +1,25 @@
+{
+ "id": "T-1086",
+ "subject": "account locked RLY-AUTH-423",
+ "category": "troubleshooting",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "RLY-AUTH-423 when I try to log in. I swear my password is right"
+  },
+  {
+   "role": "agent",
+   "text": "That code means the account is locked after 10 failed sign-in attempts. The lock lasts 15 minutes. Have you tried several times recently?"
+  },
+  {
+   "role": "customer",
+   "text": "yeah like a dozen, kept typing the old one"
+  },
+  {
+   "role": "agent",
+   "text": "Wait 15 minutes, then sign in. If you're unsure of the password, use reset: the link is valid 60 minutes and comes from notifications@mail.relayapp.com. New passwords need at least 10 characters."
+  }
+ ],
+ "resolution": "Lockout after 10 failed attempts clears after 15 minutes; password reset recommended.",
+ "created": "2026-05-15"
+}

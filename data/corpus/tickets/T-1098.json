@@ -1,0 +1,21 @@
+{
+ "id": "T-1098",
+ "subject": "notifications silent at night",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "why dont I get pings after 10pm"
+  },
+  {
+   "role": "agent",
+   "text": "The default Do Not Disturb schedule is 22:00-08:00 local time. You can adjust it in Preferences > Notifications."
+  },
+  {
+   "role": "customer",
+   "text": "got it, changing"
+  }
+ ],
+ "resolution": "Default DND schedule is 22:00-08:00; adjust in Preferences > Notifications.",
+ "created": "2026-10-14"
+}

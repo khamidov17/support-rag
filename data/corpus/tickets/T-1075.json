@@ -1,0 +1,25 @@
+{
+ "id": "T-1075",
+ "subject": "cant connect github",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "clicking connect on github integration but it says pending"
+  },
+  {
+   "role": "agent",
+   "text": "GitHub needs approval from a GitHub org owner for the integration. Ask them to approve the request."
+  },
+  {
+   "role": "customer",
+   "text": "ok. then how do prs link to tasks"
+  },
+  {
+   "role": "agent",
+   "text": "Include the task key, like RLY-142, in the PR reference. The key prefix is your project key (2-5 uppercase letters)."
+  }
+ ],
+ "resolution": "GitHub connection required org owner approval.",
+ "created": "2026-02-17"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "T-1004",
+  "subject": "Zapier New Task trigger stopped firing",
+  "category": "integrations",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "our zap with the Relay 'New Task' trigger worked great for about a month, then just stopped. zap is still on, no errors in zapier. new tasks are definitely being created"
+    },
+    {
+      "role": "agent",
+      "text": "Hi, thanks for the details. Does the 'New Message' trigger on the same connection still work, and roughly how long ago did you connect the account?"
+    },
+    {
+      "role": "customer",
+      "text": "didn't test message trigger. connected it about 30 days ago i think"
+    },
+    {
+      "role": "agent",
+      "text": "That matches a known issue (RLY-4410): the Zapier \"New Task\" trigger silently stops after about 30 days. The fix is to reconnect the Relay account in Zapier, under Connections > Reconnect. Your zap settings stay as they are."
+    },
+    {
+      "role": "customer",
+      "text": "reconnected and created a test task, zap fired right away. awesome"
+    }
+  ],
+  "resolution": "The Zapier \"New Task\" trigger silently stops after about 30 days (known issue RLY-4410). Reconnecting the Relay account in Zapier via Connections > Reconnect restored it.",
+  "created": "2026-08-03"
+}

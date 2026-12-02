@@ -1,0 +1,29 @@
+{
+ "id": "T-1022",
+ "subject": "dark mode flickering on android",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "android app 5.7.3, dark theme flickers all the time when scrolling, hurts my eyes"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that! Is your Preferences > Appearance > Theme set to \"System\"?"
+  },
+  {
+   "role": "customer",
+   "text": "yes system"
+  },
+  {
+   "role": "agent",
+   "text": "On Android 5.7.x the dark theme flickers when the theme follows System. Fix: go to Preferences > Appearance > Theme and set it manually to Dark instead of \"System\"."
+  },
+  {
+   "role": "customer",
+   "text": "set to Dark, flicker is gone"
+  }
+ ],
+ "resolution": "Android 5.7.x dark theme flicker is fixed by setting Preferences > Appearance > Theme manually to Dark instead of System.",
+ "created": "2026-02-26"
+}

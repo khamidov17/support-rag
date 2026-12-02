@@ -1,0 +1,25 @@
+{
+ "id": "T-1063",
+ "subject": "SAML login fails clock skew",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "users get RLY-SSO-1002 when logging in with SSO, was working last week"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-SSO-1002 is a SAML clock skew error, it happens when the IdP and Relay clocks differ by more than 5 minutes. Can you check the time sync on your IdP server?"
+  },
+  {
+   "role": "customer",
+   "text": "oh our idp VM NTP was off by like 9 minutes. fixing"
+  },
+  {
+   "role": "agent",
+   "text": "That's it. Once NTP is synced, sign-ins should work again."
+  }
+ ],
+ "resolution": "Clock on the IdP drifted more than 5 minutes causing RLY-SSO-1002; syncing NTP fixed it.",
+ "created": "2026-05-20"
+}

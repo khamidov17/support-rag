@@ -1,0 +1,25 @@
+{
+ "id": "T-1119",
+ "subject": "Security key vs authenticator",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "can I use text message codes for 2fa? i dont like apps"
+  },
+  {
+   "role": "agent",
+   "text": "SMS isn't supported. You can use an authenticator app (TOTP) or a security key (WebAuthn/FIDO2). Setup is at Preferences > Account security > Two-factor authentication."
+  },
+  {
+   "role": "customer",
+   "text": "i have a yubikey"
+  },
+  {
+   "role": "agent",
+   "text": "A YubiKey works as a FIDO2 security key. You'll also get 10 single-use backup codes, so store them safely."
+  }
+ ],
+ "resolution": "SMS 2FA is unsupported; customer set up their security key and saved backup codes.",
+ "created": "2026-10-21"
+}

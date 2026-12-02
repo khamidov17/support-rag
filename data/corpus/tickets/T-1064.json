@@ -1,0 +1,25 @@
+{
+ "id": "T-1064",
+ "subject": "RLY-SYNC-503 on desktop",
+ "category": "troubleshooting",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "desktop app keeps showing RLY-SYNC-503 and messages wont load"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-SYNC-503 means the sync service is temporarily unavailable. Please check status.relayapp.com and retry in a minute."
+  },
+  {
+   "role": "customer",
+   "text": "status page shows an incident"
+  },
+  {
+   "role": "agent",
+   "text": "Then it's on our side. Once it's marked resolved, do a hard reload (Ctrl/Cmd+Shift+R) in the web app, or in desktop use Help > Clear cache and restart."
+  }
+ ],
+ "resolution": "Sync error RLY-SYNC-503 was a service incident; retrying after resolution plus a hard reload restored sync.",
+ "created": "2026-07-22"
+}

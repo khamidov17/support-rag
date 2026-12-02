@@ -1,0 +1,25 @@
+{
+ "id": "T-1060",
+ "subject": "getting 429 from the API",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my script loops over channels and starts getting HTTP 429 RLY-RATE-429. we're on Team"
+  },
+  {
+   "role": "agent",
+   "text": "Team tokens are limited to 300 requests per minute. The response includes a Retry-After header telling you how many seconds to wait, and X-RateLimit-Remaining shows what's left."
+  },
+  {
+   "role": "customer",
+   "text": "so just sleep for retry-after?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, honour Retry-After and back off. Also use limit=100 on list calls to fetch fewer pages, or move to Business (1,200/min) if you need more headroom."
+  }
+ ],
+ "resolution": "429s came from exceeding 300 requests/min on Team; respecting Retry-After and using limit=100 fixed it.",
+ "created": "2026-09-09"
+}

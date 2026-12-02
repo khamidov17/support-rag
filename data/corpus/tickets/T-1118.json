@@ -1,0 +1,25 @@
+{
+ "id": "T-1118",
+ "subject": "Need invoice with VAT ID",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "accounting needs our VAT id on the invoice for last month"
+  },
+  {
+   "role": "agent",
+   "text": "You can add a VAT/tax ID and company address under Settings & admin > Billing > Billing details. It applies to future invoices only, so last month's won't change. Invoices are at Billing > Invoices as PDFs."
+  },
+  {
+   "role": "customer",
+   "text": "ok thats fine, we'll use it next month. who can see billing"
+  },
+  {
+   "role": "agent",
+   "text": "Only Owners and Billing Admins can see the billing pages."
+  }
+ ],
+ "resolution": "VAT ID added under Billing details; it applies to future invoices only.",
+ "created": "2026-10-07"
+}

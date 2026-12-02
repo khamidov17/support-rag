@@ -1,0 +1,25 @@
+{
+ "id": "T-1106",
+ "subject": "Webhook endpoint got disabled",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our outgoing webhook receiver stopped getting task.completed events. dashboard shows endpoint disabled"
+  },
+  {
+   "role": "agent",
+   "text": "Relay auto-disables an endpoint after 50 consecutive failures. Failures happen if your receiver doesn't reply with a 2xx within 10 seconds. Do you know if your server was down or slow?"
+  },
+  {
+   "role": "customer",
+   "text": "we had a deploy that made the handler do slow db work before responding"
+  },
+  {
+   "role": "agent",
+   "text": "That's likely it. Respond 2xx immediately and process asynchronously. Failed deliveries are retried 5 times at 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours. After you fix the handler, re-enable the endpoint."
+  }
+ ],
+ "resolution": "Slow handler exceeded the 10-second limit causing 50 consecutive failures and auto-disable; fixed by responding 2xx immediately and re-enabling.",
+ "created": "2026-04-22"
+}

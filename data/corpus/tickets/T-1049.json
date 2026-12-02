@@ -1,0 +1,25 @@
+{
+ "id": "T-1049",
+ "subject": "RLY-AUTH-403 blocked",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "one of our reps works from home and gets RLY-AUTH-403"
+  },
+  {
+   "role": "agent",
+   "text": "That error means the IP isn't allowed by your workspace's IP allowlist (Enterprise). An Owner/Admin can add the rep's range at Admin > Security > IP allowlist; up to 100 CIDR ranges are supported."
+  },
+  {
+   "role": "customer",
+   "text": "adding it now. ok she can log in"
+  },
+  {
+   "role": "agent",
+   "text": "Great. Static IPs or a VPN exit range are best."
+  }
+ ],
+ "resolution": "Added the user's IP to the allowlist at Admin > Security > IP allowlist.",
+ "created": "2026-10-06"
+}

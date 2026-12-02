@@ -1,0 +1,25 @@
+{
+ "id": "T-1113",
+ "subject": "Incoming webhook messages dropped",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our monitoring tool posts to a relay incoming webhook and some alerts never show"
+  },
+  {
+   "role": "agent",
+   "text": "Incoming webhooks allow 1 message per second per webhook, and payload text up to 4,000 characters. Are alerts sent in bursts or very long?"
+  },
+  {
+   "role": "customer",
+   "text": "bursts yes, and some stack traces are long"
+  },
+  {
+   "role": "agent",
+   "text": "Batch alerts into one message per second or less and truncate payload text to 4,000 characters. Settings are at Channel settings > Integrations > Incoming webhook."
+  }
+ ],
+ "resolution": "Bursts above 1 message/second and over-long payloads were dropped; batching and truncating fixed it.",
+ "created": "2026-07-29"
+}

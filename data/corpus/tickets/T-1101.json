@@ -1,0 +1,25 @@
+{
+ "id": "T-1101",
+ "subject": "Upgrade charge looks too high",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hi, we upgraded from Team to Business yesterday and got charged way more than $15 per seat?? whats going on"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Happy to help. Are you on monthly or annual billing, and roughly what day of your cycle did you upgrade?"
+  },
+  {
+   "role": "customer",
+   "text": "monthly. upgraded about 10 days into the cycle"
+  },
+  {
+   "role": "agent",
+   "text": "That explains it. Upgrades take effect immediately and the difference between Team ($8) and Business ($15) is charged prorated by day for the rest of the current cycle. The next renewal will be at the regular $15 per member per month. You can see the line items under Settings & admin > Billing > Invoices."
+  }
+ ],
+ "resolution": "Charge was the prorated upgrade difference for the remaining days of the cycle; renewals bill at the normal $15 per member.",
+ "created": "2026-02-03"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1087",
+ "subject": "RLY-FILE-413 uploading a video",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "can't upload a 60 MB screen recording, error RLY-FILE-413"
+  },
+  {
+   "role": "agent",
+   "text": "That means the file is too large for your plan. Which plan is the workspace on?"
+  },
+  {
+   "role": "customer",
+   "text": "free"
+  },
+  {
+   "role": "agent",
+   "text": "Free allows files up to 25 MB. Options: compress or trim the video, or upgrade; Team allows 250 MB per file and Business 2 GB."
+  }
+ ],
+ "resolution": "Free plan max file size is 25 MB; compress the file or upgrade to Team (250 MB).",
+ "created": "2026-05-22"
+}

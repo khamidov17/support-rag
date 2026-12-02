@@ -1,0 +1,21 @@
+{
+ "id": "T-1094",
+ "subject": "how to search only files from a person",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "is there a way to find files sent by Dana in #design last month?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes: in the global search bar use from:@dana in:#design has:file after:2026-07-01 before:2026-08-01."
+  },
+  {
+   "role": "customer",
+   "text": "perfect"
+  }
+ ],
+ "resolution": "Combine from:, in:, has:file, after: and before: operators in global search.",
+ "created": "2026-08-18"
+}

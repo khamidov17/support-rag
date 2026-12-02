@@ -1,0 +1,25 @@
+{
+ "id": "T-1103",
+ "subject": "Invite link stopped working",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I shared the invite link in our company wiki and new hires say it says expired. It worked in january"
+  },
+  {
+   "role": "agent",
+   "text": "Shareable invite links are valid for 7 days and have a max of 100 uses, so an older link will have expired. You can create a fresh one at Admin > Members > Invite link. Do you want to limit who can use it?"
+  },
+  {
+   "role": "customer",
+   "text": "yes only our company email domain"
+  },
+  {
+   "role": "agent",
+   "text": "On the same Invite link screen you can restrict it to a verified email domain. Note email invites expire after 14 days, and guest invites after 7 days, if you use those instead."
+  }
+ ],
+ "resolution": "Invite link had expired (7-day validity); generated a new one at Admin > Members > Invite link and restricted it to the company domain.",
+ "created": "2026-03-04"
+}

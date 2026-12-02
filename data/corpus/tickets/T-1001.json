@@ -1,0 +1,29 @@
+{
+  "id": "T-1001",
+  "subject": "Push notifications stopped after phone update",
+  "category": "mobile",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "hey, since my phone updated to android 14 last week i get zero push notifs from relay. app is 5.7.2. checked battery settings already, still nothing"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Sorry about that. Can you confirm Preferences > Notifications > Mobile push is on, and that battery is set to Unrestricted for Relay? Also try signing out and back in to refresh the push token."
+    },
+    {
+      "role": "customer",
+      "text": "did all of that, mobile push is on, battery unrestricted, signed out/in. still nothing :("
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for checking. This is a known issue with Relay Android 5.7.2 on Android 14: push stops after the phone update. The fix is to open Relay Android Preferences > Advanced and turn \"Background sync\" off, then on again. It is permanently fixed in 5.8.0, so updating the app will also solve it."
+    },
+    {
+      "role": "customer",
+      "text": "turned background sync off and on and a test ping came through immediately. thx!!"
+    }
+  ],
+  "resolution": "On Android 5.7.2 with Android 14, push stopped after the phone update; toggling Preferences > Advanced > Background sync off then on restored it. The bug is fixed in Relay Android 5.8.0.",
+  "created": "2026-07-14"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1038",
+ "subject": "trial ended what now",
+ "category": "getting-started",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our trial ended today. did we lose everything??"
+  },
+  {
+   "role": "agent",
+   "text": "No, nothing is lost right away. The 14-day Business trial ends and the workspace moves to Free unless you choose a plan. Did you pick one?"
+  },
+  {
+   "role": "customer",
+   "text": "no we didnt"
+  },
+  {
+   "role": "agent",
+   "text": "Then you're on Free now: 90 days of searchable history, up to 3 private channels, 15 members max. Messages older than 90 days are hidden, not deleted, and kept for 60 days; upgrading again within that time restores them. Pick a plan at Billing > Plan."
+  }
+ ],
+ "resolution": "Trial ended and the workspace moved to Free; upgrading within 60 days restores hidden older messages.",
+ "created": "2026-05-15"
+}

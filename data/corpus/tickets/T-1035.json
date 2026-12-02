@@ -1,0 +1,29 @@
+{
+ "id": "T-1035",
+ "subject": "RLY-FILE-413 uploading a design file",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "cant upload a 60mb pdf, error RLY-FILE-413"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-FILE-413 means the file is over your plan's limit. Which plan is the workspace on?"
+  },
+  {
+   "role": "customer",
+   "text": "Free"
+  },
+  {
+   "role": "agent",
+   "text": "Free allows files up to 25 MB. Team is 250 MB, Business 2 GB and Enterprise 5 GB. You could compress the PDF under 25 MB, share a link instead, or upgrade at Billing > Plan (upgrades take effect immediately)."
+  },
+  {
+   "role": "customer",
+   "text": "compressed it, works. thx"
+  }
+ ],
+ "resolution": "File exceeded the Free plan's 25 MB limit; compressing it below 25 MB worked.",
+ "created": "2026-04-17"
+}

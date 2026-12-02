@@ -1,0 +1,29 @@
+{
+ "id": "T-1024",
+ "subject": "accidentally deleted a channel, can it come back?",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "someone deleted our #design-reviews channel by mistake. can we restore it? tons of history in there"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, there's a path. Deleted channels can be restored by support within 30 days of deletion. It isn't self-serve, so you can't do it in Settings & admin."
+  },
+  {
+   "role": "customer",
+   "text": "what do you need from me"
+  },
+  {
+   "role": "agent",
+   "text": "Please email support@relayapp.com with the channel name, the approximate deletion date, and the Owner's email address on the workspace. We'll handle it from there, as long as it's inside the 30-day window."
+  },
+  {
+   "role": "customer",
+   "text": "sent it, thanks!"
+  }
+ ],
+ "resolution": "Deleted channels can be restored by support within 30 days; it's not self-serve. Support needs the channel name, approximate deletion date and the Owner's email.",
+ "created": "2026-05-28"
+}
