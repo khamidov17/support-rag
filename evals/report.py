@@ -25,7 +25,11 @@ def render_report(metrics: dict) -> str:
     L: list[str] = ["# Evaluation report", ""]
 
     L += ["## Retrieval comparison", ""]
-    L += [f"Document-level qrels, k=10, answerable questions only. Best config by nDCG@10: **{best}**.", ""]
+    L += [
+        "Document-level qrels, k=10, answerable questions only. "
+        f"Best config by nDCG@10: **{best}**.",
+        "",
+    ]
     rows = []
     for name, s in ret.items():
         o = s["overall"]

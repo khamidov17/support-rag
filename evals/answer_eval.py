@@ -145,7 +145,7 @@ def judge_batch(llm, kind: str, items: list[dict]) -> tuple[dict[str, dict], dic
     messages = [{"role": "user", "content": json.dumps(items, ensure_ascii=False)}]
     usage = {"input_tokens": 0, "output_tokens": 0, "calls": 0, "model": llm.model}
     err = ""
-    for attempt in range(2):
+    for _ in range(2):
         res = llm.complete(system, messages, max_tokens=1500, temperature=0.0)
         usage["calls"] += 1
         usage["input_tokens"] += res.input_tokens
@@ -351,7 +351,9 @@ def compute_answer_metrics(recs: list[dict], judge_usage: dict | None = None) ->
     inj = [r for r in recs if r["type"] == "injection"]
 
     stages = sorted({k for r in recs for k in r["latency_ms"]})
-    lat = {s: latency_stats([r["latency_ms"][s] for r in recs if s in r["latency_ms"]]) for s in stages}
+    lat = {
+        s: latency_stats([r["latency_ms"][s] for r in recs if s in r["latency_ms"]]) for s in stages
+    }
     tok_in = [r["tokens"].get("input", 0) for r in recs]
     tok_out = [r["tokens"].get("output", 0) for r in recs]
     costs = [r["cost_usd"] or 0.0 for r in recs]
@@ -375,10 +377,7 @@ def compute_answer_metrics(recs: list[dict], judge_usage: dict | None = None) ->
         "cost_usd": {"mean": round(mean(costs), 6), "total": round(sum(costs), 6)},
         "errors": sum(1 for r in recs if r["error"]),
         "judge_parse_failures": sum(
-            1
-            for r in recs
-            for v in r["judge"].values()
-            if v.get("score") is None
+            1 for r in recs for v in r["judge"].values() if v.get("score") is None
         ),
     }
     if judge_usage:
@@ -398,4 +397,3 @@ def top_score_from_search(search_fn: Callable) -> Callable:
         return hits[0].score if hits else None
 
     return f
-
