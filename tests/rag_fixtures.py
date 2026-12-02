@@ -15,27 +15,37 @@ DOCS = {
     "account/reset-password": (
         "Reset your password",
         [
-            ("Reset your password > Steps",
-             "To reset your password open the sign in page and click Forgot password. "
-             "Relay emails a reset link that expires after 60 minutes."),
-            ("Reset your password > Troubleshooting",
-             "If the reset email does not arrive check your spam folder. Contact "
-             "support@relayapp.com for help."),
+            (
+                "Reset your password > Steps",
+                "To reset your password open the sign in page and click Forgot password. "
+                "Relay emails a reset link that expires after 60 minutes.",
+            ),
+            (
+                "Reset your password > Troubleshooting",
+                "If the reset email does not arrive check your spam folder. Contact "
+                "support@relayapp.com for help.",
+            ),
         ],
     ),
     "billing/change-plan": (
         "Change your subscription plan",
         [
-            ("Change plan > Upgrade",
-             "Owners can upgrade the subscription plan at Settings > Billing. "
-             "Upgrades take effect immediately and are prorated."),
-            ("Change plan > Downgrade",
-             "Downgrades take effect at the end of the billing period."),
+            (
+                "Change plan > Upgrade",
+                "Owners can upgrade the subscription plan at Settings > Billing. "
+                "Upgrades take effect immediately and are prorated.",
+            ),
+            ("Change plan > Downgrade", "Downgrades take effect at the end of the billing period."),
         ],
     ),
     "api/rate-limits": (
         "API rate limits",
-        [("Rate limits", "The API allows 100 requests per minute per token. Exceeding it returns 429.")],
+        [
+            (
+                "Rate limits",
+                "The API allows 100 requests per minute per token. Exceeding it returns 429.",
+            )
+        ],
     ),
 }
 

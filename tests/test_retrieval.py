@@ -1,6 +1,5 @@
 from rag_fixtures import *  # noqa: F403
 from rag_fixtures import WordOverlapReranker  # noqa: F401
-
 from support_rag.retrieval.fusion import rrf
 from support_rag.retrieval.keyword import search_keyword
 from support_rag.retrieval.rerank import rerank

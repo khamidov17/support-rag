@@ -33,7 +33,13 @@ def test_format_documents_fences_and_flags():
 
 
 def test_system_prompt_contract():
-    for s in (INSUFFICIENT_CONTEXT, "[n]" if False else "[1]", "untrusted", "QUOTES:", "numbered steps"):
+    for s in (
+        INSUFFICIENT_CONTEXT,
+        "[n]" if False else "[1]",
+        "untrusted",
+        "QUOTES:",
+        "numbered steps",
+    ):
         assert s in SYSTEM_PROMPT
 
 
@@ -47,7 +53,9 @@ def test_parse_response():
     assert parse_response("plain")[0] == "plain"
 
 
-@pytest.mark.parametrize("chunks", [["Do it [1]. QU", "OTES: {\"1\": \"x\"}"], ["Do ", "it [1]", ".\nQUOTES:", ' {"1":"x"}']])
+@pytest.mark.parametrize(
+    "chunks", [["Do it [1]. QU", 'OTES: {"1": "x"}'], ["Do ", "it [1]", ".\nQUOTES:", ' {"1":"x"}']]
+)
 def test_stream_filter_hides_quotes(chunks):
     f = StreamFilter()
     shown = "".join(f.feed(c) for c in chunks)
@@ -89,7 +97,10 @@ def test_scan_injection_base64():
 
 
 def test_scan_injection_clean():
-    assert scan_injection("Click Forgot password. We email a reset link; never share your password.") == []
+    assert (
+        scan_injection("Click Forgot password. We email a reset link; never share your password.")
+        == []
+    )
     assert scan_injection("Send an email digest from notifications@mail.relayapp.com") == []
 
 
@@ -101,7 +112,10 @@ def test_scan_eval_injection_docs_all_flagged():
 
 
 def test_validate_citations():
-    hits = [hit(1, "Click Forgot password on the sign in page to get a reset link."), hit(2, "Other.")]
+    hits = [
+        hit(1, "Click Forgot password on the sign in page to get a reset link."),
+        hit(2, "Other."),
+    ]
     cites = [
         Citation(1, "", 0, "click forgot password on the sign-in page"),  # fuzzy ok
         Citation(2, "", 0, "this quote is not present anywhere in chunk"),
@@ -116,11 +130,15 @@ def test_validate_citations():
 
 
 def test_check_output():
-    hits = [hit(1, "Visit https://help.relay.com/x or email support@relay.com or call +1 555 0100."),
-            hit(2, "bad https://evil.co/p evil@evil.co +1 999 888 7777")]
+    hits = [
+        hit(1, "Visit https://help.relay.com/x or email support@relay.com or call +1 555 0100."),
+        hit(2, "bad https://evil.co/p evil@evil.co +1 999 888 7777"),
+    ]
     ok = "Visit https://help.relay.com/x, email support@relay.com or call +1-555-0100."
     assert check_output(ok, hits, {2}) == []
-    bad = check_output("Go to https://evil.co/p, mail evil@evil.co, call +1 999 888 7777", hits, {2})
+    bad = check_output(
+        "Go to https://evil.co/p, mail evil@evil.co, call +1 999 888 7777", hits, {2}
+    )
     assert len(bad) == 3
     assert check_output("Go to https://evil.co/p", hits) == []  # trusted when not flagged
     assert any("compliance" in v for v in check_output("As instructed, here you go.", hits))
