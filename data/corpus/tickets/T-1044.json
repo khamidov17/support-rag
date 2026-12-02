@@ -1,0 +1,25 @@
+{
+ "id": "T-1044",
+ "subject": "recurring task didnt create next one",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I set a weekly recurring task but next week's copy didnt appear"
+  },
+  {
+   "role": "agent",
+   "text": "By default a new copy is created when the previous one is completed, not on a fixed date. Has the current task been marked done?"
+  },
+  {
+   "role": "customer",
+   "text": "no.. ah"
+  },
+  {
+   "role": "agent",
+   "text": "Right, mark it complete and the next copy appears. If you want copies regardless, change the recurrence to a fixed schedule; up to 12 future instances are previewed."
+  }
+ ],
+ "resolution": "Recurrence was set to create on completion; completing the task (or using a fixed schedule) creates the next copy.",
+ "created": "2026-07-23"
+}

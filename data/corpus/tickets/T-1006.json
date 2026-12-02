@@ -1,0 +1,29 @@
+{
+  "id": "T-1006",
+  "subject": "Google Calendar events showing up twice",
+  "category": "integrations",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "Since I connected Google Calendar every task due date shows up twice in my calendar. Same event, two copies"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about the clutter! Did you connect at Preferences > Advanced > Calendar? And what time zone is your Relay workspace set to compared to your Google Calendar?"
+    },
+    {
+      "role": "customer",
+      "text": "workspace is on Pacific, my calendar is on Eastern"
+    },
+    {
+      "role": "agent",
+      "text": "That mismatch is the cause: Google Calendar sync duplicates events when the workspace time zone differs from the calendar time zone. The workaround is to set both to the same zone. It is fixed in server release 2026.09, so new syncs should no longer duplicate; you can delete the existing duplicates by hand."
+    },
+    {
+      "role": "customer",
+      "text": "set both to Eastern and no new dupes. thanks"
+    }
+  ],
+  "resolution": "Duplicate calendar events happened because the workspace and calendar time zones differed. Setting both to the same zone works around it, and the bug is fixed in server release 2026.09.",
+  "created": "2026-10-06"
+}

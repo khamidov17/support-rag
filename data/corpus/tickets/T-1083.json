@@ -1,0 +1,25 @@
+{
+ "id": "T-1083",
+ "subject": "CSV import only did part of my tasks",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "imported our backlog csv, 7,200 rows, and it errored out. what gives"
+  },
+  {
+   "role": "agent",
+   "text": "CSV import supports a maximum of 5,000 rows and 10 MB per file, so a 7,200-row file will be rejected. Could you split it into two files?"
+  },
+  {
+   "role": "customer",
+   "text": "ah ok. any required columns?"
+  },
+  {
+   "role": "agent",
+   "text": "Only Title is required. Optional are Assignee (email), Due date (YYYY-MM-DD), Priority and Labels. Import via Project > ... > Import CSV."
+  }
+ ],
+ "resolution": "File exceeded the 5,000-row limit; split into smaller CSVs with a Title column.",
+ "created": "2026-04-14"
+}

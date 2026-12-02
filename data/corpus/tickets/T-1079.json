@@ -1,0 +1,29 @@
+{
+ "id": "T-1079",
+ "subject": "SSO setup says domain not verified RLY-SSO-1007",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to turn on SAML in our workspace and I get RLY-SSO-1007. we use okta"
+  },
+  {
+   "role": "agent",
+   "text": "That error means the email domain hasn't been verified yet. Did you add the DNS TXT record (relay-verify=<token>) at your domain registrar?"
+  },
+  {
+   "role": "customer",
+   "text": "added it yesterday evening, still failing"
+  },
+  {
+   "role": "agent",
+   "text": "DNS propagation can take up to 48 hours, so it may just need more time. Once the domain shows as verified, go to Admin > Security > Single sign-on and continue the Okta setup; NameID must be the user's email."
+  },
+  {
+   "role": "customer",
+   "text": "ok that worked this morning, thanks"
+  }
+ ],
+ "resolution": "The TXT record needed time to propagate (up to 48 hours); after verification SSO setup proceeded.",
+ "created": "2026-03-04"
+}

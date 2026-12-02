@@ -1,0 +1,25 @@
+{
+ "id": "T-1097",
+ "subject": "github integration wont connect",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "clicking Connect on GitHub does nothing for our org"
+  },
+  {
+   "role": "agent",
+   "text": "GitHub needs approval from a GitHub org owner. Are you one?"
+  },
+  {
+   "role": "customer",
+   "text": "no im just a member"
+  },
+  {
+   "role": "agent",
+   "text": "Ask an org owner to approve Relay. Then connect at Settings & admin > Integrations > GitHub. PRs link to tasks using keys like RLY-142."
+  }
+ ],
+ "resolution": "GitHub org owner approval was required before connecting.",
+ "created": "2026-10-01"
+}

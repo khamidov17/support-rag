@@ -1,0 +1,25 @@
+{
+ "id": "T-1115",
+ "subject": "Downgrade Business to Team - what happens",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "want to go from Business to Team to save money. when does it apply and do we get partial refund?"
+  },
+  {
+   "role": "agent",
+   "text": "A downgrade takes effect at the end of your current billing period, and there is no partial refund. Business-only features such as SAML SSO, audit log and enforced two-factor are lost on that date."
+  },
+  {
+   "role": "customer",
+   "text": "we use SSO a lot. what then"
+  },
+  {
+   "role": "agent",
+   "text": "SAML SSO is Business and Enterprise only, so members would need password sign-in on Team. If you need SSO, staying on Business is the way to go."
+  }
+ ],
+ "resolution": "Downgrade applies at end of period without refund and loses Business features like SSO; customer decided based on that.",
+ "created": "2026-08-26"
+}

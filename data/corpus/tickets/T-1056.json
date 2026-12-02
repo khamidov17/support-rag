@@ -1,0 +1,25 @@
+{
+ "id": "T-1056",
+ "subject": "CSV import says too many rows",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to import 8000 tasks from a spreadsheet into a project and it refuses"
+  },
+  {
+   "role": "agent",
+   "text": "CSV import supports a maximum of 5,000 rows and 10 MB per file. Could you split your sheet into two files?"
+  },
+  {
+   "role": "customer",
+   "text": "ok and what columns do I need"
+  },
+  {
+   "role": "agent",
+   "text": "Only Title is required. Optional columns are Assignee (email), Due date (YYYY-MM-DD), Priority and Labels. Use Project > ... > Import CSV for each file."
+  }
+ ],
+ "resolution": "Import failed due to the 5,000-row limit; splitting the CSV into files under 5,000 rows and 10 MB works.",
+ "created": "2026-03-25"
+}

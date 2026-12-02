@@ -1,0 +1,29 @@
+{
+ "id": "T-1107",
+ "subject": "No push notifications on my iPhone",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "not getting any push on iphone since last week, app is 5.8.1 ios 17"
+  },
+  {
+   "role": "agent",
+   "text": "Let's check a few things. In Relay go to Preferences > Notifications and make sure Mobile push is on. Then in iOS Settings confirm notifications are allowed for Relay, and check whether a Focus mode is active."
+  },
+  {
+   "role": "customer",
+   "text": "Focus was on Work and it was hiding relay. fixed that but still nothing from this morning"
+  },
+  {
+   "role": "agent",
+   "text": "Please sign out and back in to refresh the push token. Also remember the default Do Not Disturb schedule is 22:00-08:00 local time."
+  },
+  {
+   "role": "customer",
+   "text": "signed out/in, got a test ping, works!"
+  }
+ ],
+ "resolution": "A Focus mode was blocking notifications; after allowing Relay and refreshing the push token by signing out/in, push worked.",
+ "created": "2026-05-06"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1088",
+ "subject": "payment declined RLY-BILL-402 banner",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "red banner at top says payment failed RLY-BILL-402. our card is fine!!"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-BILL-402 means the card was declined. Relay retries automatically 1, 3 and 5 days after the first failure. Can you update the card at Settings & admin > Billing > Payment method?"
+  },
+  {
+   "role": "customer",
+   "text": "updated it. will it go through now?"
+  },
+  {
+   "role": "agent",
+   "text": "It will be retried. Important: if unpaid 7 days after the first failure the workspace becomes read-only, so it's good you acted quickly. We accept Visa, Mastercard and American Express."
+  }
+ ],
+ "resolution": "Declined card replaced under Billing > Payment method before the 7-day read-only cutoff.",
+ "created": "2026-06-03"
+}

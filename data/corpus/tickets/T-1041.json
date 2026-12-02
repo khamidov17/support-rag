@@ -1,0 +1,25 @@
+{
+ "id": "T-1041",
+ "subject": "refund for annual renewal",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we got renewed annual by mistake 5 days ago, can we get refund"
+  },
+  {
+   "role": "agent",
+   "text": "Annual plans are refundable in full within 14 days of the first purchase or a renewal, so you're within the window. Please email billing@relayapp.com with your workspace URL."
+  },
+  {
+   "role": "customer",
+   "text": "sent it"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks. Once approved, the refund goes to the original payment method in 5 to 10 business days."
+  }
+ ],
+ "resolution": "Renewal was within the 14-day refund window; refund requested via billing and returns in 5 to 10 business days.",
+ "created": "2026-06-19"
+}

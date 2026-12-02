@@ -1,0 +1,25 @@
+{
+ "id": "T-1117",
+ "subject": "Offline messages on mobile",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "was on a flight, can I still read and send on android app?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes. The last 7 days of messages (up to 500 per channel) are cached for offline reading. Messages you send are queued for up to 24 hours. Tasks are read-only offline."
+  },
+  {
+   "role": "customer",
+   "text": "great, so i cant edit tasks offline"
+  },
+  {
+   "role": "agent",
+   "text": "Correct, wait until you reconnect."
+  }
+ ],
+ "resolution": "Explained offline mode: 7 days / 500 messages cached, 24-hour send queue, tasks read-only.",
+ "created": "2026-09-23"
+}

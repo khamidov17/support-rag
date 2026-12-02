@@ -1,0 +1,25 @@
+{
+ "id": "T-1091",
+ "subject": "users blocked RLY-AUTH-403",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "a few of our staff get RLY-AUTH-403 on login since yesterday, enterprise plan"
+  },
+  {
+   "role": "agent",
+   "text": "That's the IP not allowed error from the IP allowlist (Admin > Security > IP allowlist). Did someone change it recently?"
+  },
+  {
+   "role": "customer",
+   "text": "yes our admin added office ranges. but remote folks use home networks"
+  },
+  {
+   "role": "agent",
+   "text": "Only listed CIDR ranges (up to 100) can connect, so remote users will be blocked. Add their VPN egress range or remove the restriction. Make sure Owners' own IPs stay on the list."
+  }
+ ],
+ "resolution": "Remote users' IPs weren't in the allowlist; add their ranges (up to 100 CIDRs).",
+ "created": "2026-07-09"
+}

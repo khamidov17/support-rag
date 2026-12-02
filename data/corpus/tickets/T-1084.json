@@ -1,0 +1,25 @@
+{
+ "id": "T-1084",
+ "subject": "getting 429 from the API",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our sync script gets HTTP 429 RLY-RATE-429 around the top of every minute. we're on Team"
+  },
+  {
+   "role": "agent",
+   "text": "On Team the limit is 300 requests per token per minute. The response includes a Retry-After header with seconds to wait, plus X-RateLimit-Remaining and X-RateLimit-Reset. Roughly how many calls does the script make?"
+  },
+  {
+   "role": "customer",
+   "text": "maybe 500 in a burst"
+  },
+  {
+   "role": "agent",
+   "text": "That exceeds 300. Spread calls out, honour Retry-After, and use limit=100 on list endpoints to cut request count. Business raises the limit to 1,200 per minute if you need more."
+  }
+ ],
+ "resolution": "Script exceeded 300 requests/min on Team; throttle, honour Retry-After, and paginate with limit=100.",
+ "created": "2026-04-28"
+}

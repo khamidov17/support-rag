@@ -1,0 +1,25 @@
+{
+ "id": "T-1074",
+ "subject": "add VAT id to invoice",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "need our VAT number on invoices"
+  },
+  {
+   "role": "agent",
+   "text": "Add it under Settings & admin > Billing > Billing details along with your company address. It applies to future invoices only, not past ones."
+  },
+  {
+   "role": "customer",
+   "text": "and where do I download invoices"
+  },
+  {
+   "role": "agent",
+   "text": "Billing > Invoices, a PDF per payment, available for 7 years."
+  }
+ ],
+ "resolution": "VAT ID added under Billing details; it applies to future invoices.",
+ "created": "2026-07-15"
+}

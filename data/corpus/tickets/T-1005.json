@@ -1,0 +1,29 @@
+{
+  "id": "T-1005",
+  "subject": "CSV task import does nothing, no error",
+  "category": "tasks",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "I try to import a CSV into our project (Project > ... > Import CSV). It uploads and then nothing, no tasks, no error. file has about 800 rows"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! 800 rows is well under the 5,000 row / 10 MB limit. Can you check that the Title column exists and tell me what your Due date values look like?"
+    },
+    {
+      "role": "customer",
+      "text": "Title is there. due dates are like 25/04/2026 because we're in europe. exported from excel"
+    },
+    {
+      "role": "agent",
+      "text": "That's the cause: the import fails silently when dates are DD/MM/YYYY. Use the format YYYY-MM-DD (for example 2026-04-25). Also make sure the file is saved as UTF-8, otherwise it can fail the same way (in Excel choose \"CSV UTF-8\")."
+    },
+    {
+      "role": "customer",
+      "text": "reformatted dates + saved as CSV UTF-8, all 800 tasks imported. thx"
+    }
+  ],
+  "resolution": "The CSV import failed silently because dates were DD/MM/YYYY. Using YYYY-MM-DD and saving the file as UTF-8 fixed the import.",
+  "created": "2026-04-22"
+}

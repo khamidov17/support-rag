@@ -1,0 +1,29 @@
+{
+ "id": "T-1019",
+ "subject": "SCIM creating duplicate accounts",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "Our IdP provisions via SCIM and some people got two accounts in Relay. e.g. John.Smith@acme.com and john.smith@acme.com"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry for the mess. SCIM is on your Enterprise plan, right? Can you check how the IdP sends the userName attribute for those users?"
+  },
+  {
+   "role": "customer",
+   "text": "looking.. yes the IdP sends it as entered in HR system so some have capital letters"
+  },
+  {
+   "role": "agent",
+   "text": "That's the cause: SCIM creates duplicate users when userName casing differs. Fix: send userName in lowercase from your IdP mapping. Then deactivate the duplicates under Admin > Members. SCIM changes are applied within 5 minutes."
+  },
+  {
+   "role": "customer",
+   "text": "set lowercase transform in the attribute mapping, no more dupes"
+  }
+ ],
+ "resolution": "SCIM duplicates were caused by differing userName casing. Sending userName in lowercase fixed it.",
+ "created": "2026-09-17"
+}

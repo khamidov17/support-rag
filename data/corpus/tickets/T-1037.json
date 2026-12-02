@@ -1,0 +1,29 @@
+{
+ "id": "T-1037",
+ "subject": "card declined RLY-BILL-402 banner",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "theres a red banner saying payment failed RLY-BILL-402. card is fine i used it today"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-BILL-402 means the card was declined. Sometimes banks block recurring charges. Please update the card at Billing > Payment method; we accept Visa, Mastercard and American Express."
+  },
+  {
+   "role": "customer",
+   "text": "what happens if I dont fix soon"
+  },
+  {
+   "role": "agent",
+   "text": "We retry automatically 1, 3 and 5 days after the first failure. If it's still unpaid 7 days after the first failure the workspace becomes read-only, and at 30 days it moves to Free. So there's time, but please update soon."
+  },
+  {
+   "role": "customer",
+   "text": "updated with a different card, banner gone"
+  }
+ ],
+ "resolution": "Card was declined (RLY-BILL-402); adding a new card under Billing > Payment method cleared the banner.",
+ "created": "2026-05-06"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1108",
+ "subject": "Cant upload 40MB file on Free",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to attach a 40 MB video and get RLY-FILE-413"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-FILE-413 means the file is too large for your plan. The Free plan max file size is 25 MB. Team allows 250 MB, Business 2 GB and Enterprise 5 GB."
+  },
+  {
+   "role": "customer",
+   "text": "we are on free for now. any way around it"
+  },
+  {
+   "role": "agent",
+   "text": "You could compress the video under 25 MB, or upgrade to Team for 250 MB files. Keep in mind Free also has 5 GB total storage per workspace."
+  }
+ ],
+ "resolution": "The 40 MB file exceeded the Free plan's 25 MB limit; compressing it or upgrading to Team was suggested.",
+ "created": "2026-05-20"
+}

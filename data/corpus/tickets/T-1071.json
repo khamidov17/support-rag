@@ -1,0 +1,25 @@
+{
+ "id": "T-1071",
+ "subject": "api token expired",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my rly_pat_ token stopped working suddenly"
+  },
+  {
+   "role": "agent",
+   "text": "Personal access tokens expire after 90 days by default (max 365). Create a new one at Preferences > Advanced > API tokens."
+  },
+  {
+   "role": "customer",
+   "text": "can i see the old one again"
+  },
+  {
+   "role": "agent",
+   "text": "No, tokens are shown only once, so copy the new one right away and send it as Authorization: Bearer <token>."
+  }
+ ],
+ "resolution": "Token reached its default 90-day expiry; a new PAT was created.",
+ "created": "2026-10-14"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1026",
+ "subject": "Add our VAT number to invoices",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hi, our accountant says our invoices need our VAT number on them. where do i put it?"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Happy to help. Go to Settings & admin > Billing > Billing details and add the VAT/tax ID and your company address there. Are you an Owner or Billing Admin? Only those roles can see the Billing pages."
+  },
+  {
+   "role": "customer",
+   "text": "im the owner. ok added it. but the invoice from last month still doesnt have it"
+  },
+  {
+   "role": "agent",
+   "text": "That's expected: the VAT/tax ID and address only apply to future invoices, not ones already issued. Your next payment's invoice (Billing > Invoices, PDF per payment) will include it."
+  }
+ ],
+ "resolution": "VAT ID added under Billing > Billing details; it applies to future invoices only, so the next invoice will show it.",
+ "created": "2026-01-12"
+}

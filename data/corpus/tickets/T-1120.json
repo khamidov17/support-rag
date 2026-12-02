@@ -1,0 +1,29 @@
+{
+ "id": "T-1120",
+ "subject": "Payment failed, workspace read-only",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "red banner says payment failed and now we cant post!! RLY-BILL-402"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-BILL-402 means the card was declined. Relay retries automatically 1, 3 and 5 days after the first failure, and if it's unpaid 7 days after the first failure the workspace becomes read-only, which looks like your case. At 30 days it moves to Free."
+  },
+  {
+   "role": "customer",
+   "text": "how do I fix it"
+  },
+  {
+   "role": "agent",
+   "text": "An Owner or Billing Admin can update the card at Billing > Payment method. Accepted: Visa, Mastercard and American Express."
+  },
+  {
+   "role": "customer",
+   "text": "updated and it works again, thanks"
+  }
+ ],
+ "resolution": "Declined card (RLY-BILL-402) left the workspace read-only; updating the payment method restored access.",
+ "created": "2026-11-12"
+}

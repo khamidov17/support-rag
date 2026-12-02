@@ -1,0 +1,29 @@
+{
+ "id": "T-1082",
+ "subject": "no push notifications on android",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my android phone doesnt buzz for relay messages anymore, only see them when i open the app"
+  },
+  {
+   "role": "agent",
+   "text": "Let's check a few things. Is Preferences > Notifications > Mobile push turned on? And which battery setting is Relay using?"
+  },
+  {
+   "role": "customer",
+   "text": "push is on. battery is 'optimized' i guess"
+  },
+  {
+   "role": "agent",
+   "text": "That's likely it. Set battery to Unrestricted for Relay in Android settings. If it still doesn't work, sign out and back in to refresh the push token."
+  },
+  {
+   "role": "customer",
+   "text": "unrestricted fixed it!"
+  }
+ ],
+ "resolution": "Setting Relay's battery usage to Unrestricted restored push notifications.",
+ "created": "2026-04-02"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "T-1073",
+ "subject": "huddle cut off after 40 min",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our huddle ended by itself, we're on free"
+  },
+  {
+   "role": "agent",
+   "text": "On Free, huddles are 1:1 only and limited to 40 minutes. Team supports up to 15 people with screen share."
+  },
+  {
+   "role": "customer",
+   "text": "thanks, makes sense"
+  }
+ ],
+ "resolution": "Free huddles are capped at 40 minutes, 1:1; Team allows up to 15 people.",
+ "created": "2026-11-10"
+}

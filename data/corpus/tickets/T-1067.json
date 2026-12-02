@@ -1,0 +1,25 @@
+{
+ "id": "T-1067",
+ "subject": "removed members but still charged",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we deactivated 5 people last week but my invoice still counts them. credit?"
+  },
+  {
+   "role": "agent",
+   "text": "Removing members lowers the seat count at the next renewal, and there's no credit for the current cycle. Deactivated members and guests don't use seats going forward."
+  },
+  {
+   "role": "customer",
+   "text": "ok makes sense"
+  },
+  {
+   "role": "agent",
+   "text": "Your next invoice will reflect the lower seat count."
+  }
+ ],
+ "resolution": "Seat reductions apply at next renewal with no credit for the current cycle.",
+ "created": "2026-06-03"
+}

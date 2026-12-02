@@ -1,0 +1,25 @@
+{
+ "id": "T-1090",
+ "subject": "trial ended and now we're on Free",
+ "category": "getting-started",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our workspace suddenly has limits and old messages are gone?? we were just testing"
+  },
+  {
+   "role": "agent",
+   "text": "Every new workspace gets a 14-day Business trial. When it ends the workspace moves to Free unless a plan is chosen. On Free, searchable history covers the last 90 days only."
+  },
+  {
+   "role": "customer",
+   "text": "are the older messages deleted"
+  },
+  {
+   "role": "agent",
+   "text": "No, they're hidden and kept for 60 days. Upgrading within 60 days restores them; after that they're permanently deleted. Go to Settings & admin > Billing > Plan."
+  }
+ ],
+ "resolution": "Trial ended and workspace dropped to Free; upgrading within 60 days restores hidden messages.",
+ "created": "2026-07-01"
+}

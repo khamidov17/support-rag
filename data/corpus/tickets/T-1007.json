@@ -1,0 +1,29 @@
+{
+  "id": "T-1007",
+  "subject": "Wrong VAT on our latest invoice",
+  "category": "billing",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "We moved our company to Germany and updated the billing country, but the newest invoice still shows the wrong VAT rate. Need a correct one for accounting"
+    },
+    {
+      "role": "agent",
+      "text": "Hi, I can help. Please confirm you updated the country and VAT ID under Settings & admin > Billing > Billing details, and send me the invoice number from Billing > Invoices."
+    },
+    {
+      "role": "customer",
+      "text": "yes updated. invoice number is INV-20458"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks. Billing can reissue the invoice with the right VAT. Reply with the invoice number (done, INV-20458) and it will be reissued within 2 business days; the old one is voided. Note that Billing details changes only apply to future invoices, which is why this one was wrong."
+    },
+    {
+      "role": "customer",
+      "text": "got the new invoice yesterday, VAT is right now. thank you"
+    }
+  ],
+  "resolution": "Invoice showed the wrong VAT after the billing country change. Billing reissued INV-20458 within 2 business days and voided the old one.",
+  "created": "2026-06-11"
+}

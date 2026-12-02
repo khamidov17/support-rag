@@ -1,0 +1,25 @@
+{
+ "id": "T-1080",
+ "subject": "incoming webhook dropping messages",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our monitoring script posts to a relay incoming webhook and some alerts never show up when there's a burst"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks for the details. Incoming webhooks are limited to 1 message per second per webhook, so bursts above that can be dropped. How many alerts does the script send at once?"
+  },
+  {
+   "role": "customer",
+   "text": "like 20 in a loop with no delay"
+  },
+  {
+   "role": "agent",
+   "text": "That would exceed the limit. Add a delay of at least 1 second between posts, or batch alerts into one message. Payload text can be up to 4,000 characters."
+  }
+ ],
+ "resolution": "Burst posting exceeded the 1 message/second webhook limit; add delay or batch into one message under 4,000 characters.",
+ "created": "2026-03-12"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1057",
+ "subject": "teammate says invite link doesnt work",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "i invited a new hire by email like 3 weeks ago and she only just tried it, says invalid"
+  },
+  {
+   "role": "agent",
+   "text": "Email invites expire after 14 days, so that one has lapsed. Just send a fresh invite from Admin > Members."
+  },
+  {
+   "role": "customer",
+   "text": "can I use a link instead so I dont have to do emails?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, under Admin > Members > Invite link. It's valid 7 days with a maximum of 100 uses, and you can restrict it to a verified email domain."
+  }
+ ],
+ "resolution": "Email invite had expired after 14 days; a new invite or a shareable link (7 days, 100 uses) was recommended.",
+ "created": "2026-07-02"
+}

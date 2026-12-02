@@ -1,0 +1,29 @@
+{
+ "id": "T-1034",
+ "subject": "CSV import too big",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to import our backlog into a project, 7,200 rows. it refuses the file"
+  },
+  {
+   "role": "agent",
+   "text": "CSV import (Project > ... > Import CSV) accepts max 5,000 rows and 10 MB per file. You'll need to split the file in two. Is the file also near 10 MB?"
+  },
+  {
+   "role": "customer",
+   "text": "no its about 2 MB. just the rows then"
+  },
+  {
+   "role": "agent",
+   "text": "Right. Split it into two files of up to 5,000 rows each; Title is the required column, and Assignee (email), Due date (YYYY-MM-DD), Priority and Labels are optional. Import them one after the other."
+  },
+  {
+   "role": "customer",
+   "text": "done, both worked"
+  }
+ ],
+ "resolution": "File exceeded the 5,000-row import limit; splitting it into two CSVs imported fine.",
+ "created": "2026-04-08"
+}

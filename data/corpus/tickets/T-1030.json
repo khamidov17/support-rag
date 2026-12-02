@@ -1,0 +1,29 @@
+{
+ "id": "T-1030",
+ "subject": "no push notifications on my android",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "not getting any push on my android phone, only see messages when i open the app"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that. Let's check a few things. First, in Relay go to Preferences > Notifications and make sure Mobile push is on. Is it?"
+  },
+  {
+   "role": "customer",
+   "text": "yes its on"
+  },
+  {
+   "role": "agent",
+   "text": "Next, in Android settings set battery usage for Relay to \"Unrestricted\" so the system doesn't kill it in the background. After that, sign out of Relay and back in to refresh the push token."
+  },
+  {
+   "role": "customer",
+   "text": "battery was on optimized. changed it, relogged and its working now"
+  }
+ ],
+ "resolution": "Battery setting for Relay was restricted; setting it to Unrestricted and signing out/in refreshed the push token.",
+ "created": "2026-02-25"
+}

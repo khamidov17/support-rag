@@ -1,0 +1,25 @@
+{
+ "id": "T-1068",
+ "subject": "recurring task not repeating",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "made a weekly recurring task but no new copy appeared"
+  },
+  {
+   "role": "agent",
+   "text": "By default a new copy is created when the previous one is completed. Have you marked it done?"
+  },
+  {
+   "role": "customer",
+   "text": "no haha. ok i see"
+  },
+  {
+   "role": "agent",
+   "text": "If you'd prefer copies on a fixed schedule regardless, switch that option in the recurrence settings. Up to 12 future instances are previewed."
+  }
+ ],
+ "resolution": "Recurring tasks create the next copy on completion by default; a fixed schedule option is available.",
+ "created": "2026-08-04"
+}

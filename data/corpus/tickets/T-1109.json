@@ -1,0 +1,25 @@
+{
+ "id": "T-1109",
+ "subject": "Refund for annual plan",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we bought annual Team 9 days ago and decided we dont need it. can we get money back"
+  },
+  {
+   "role": "agent",
+   "text": "Yes, annual plans are refundable in full within 14 days of the first purchase or a renewal, so you're within the window. Which email is on the billing contact?"
+  },
+  {
+   "role": "customer",
+   "text": "finance@ourcompany.example"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks. I've requested the refund. It goes back to your original payment method in 5 to 10 business days. Your workspace will move to Free afterwards; note messages older than 90 days will be hidden but kept for 60 days."
+  }
+ ],
+ "resolution": "Annual plan was within the 14-day window so a full refund was issued to the original payment method (5 to 10 business days).",
+ "created": "2026-06-02"
+}

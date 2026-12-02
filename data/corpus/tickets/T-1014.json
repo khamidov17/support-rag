@@ -1,0 +1,29 @@
+{
+ "id": "T-1014",
+ "subject": "App crashes instantly on launch after update",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hi, i updated relay on my iphone this morning (5.8.0) and now it just crashes the second i open it. splash screen then back to home screen. iPhone is old, still on iOS 16.0 i think"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry about that! Can you confirm the exact iOS version under Settings > General > About, and whether the crash happens every single time?"
+  },
+  {
+   "role": "customer",
+   "text": "yep says 16.0 and every time. deleted and reinstalled too, same thing"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks, that matches a known problem: Relay iOS 5.8.0 crashes on launch on iOS 16.0. There are two fixes: update iOS to 16.1 or newer, or install Relay app version 5.8.1 (the current iOS version) from the App Store. Relay supports iOS 16+, so either works."
+  },
+  {
+   "role": "customer",
+   "text": "updated to 5.8.1 from the app store and it opens fine now, thanks!"
+  }
+ ],
+ "resolution": "Relay iOS 5.8.0 crashes on launch on iOS 16.0. Fixed by installing app 5.8.1 or updating iOS to 16.1 or newer.",
+ "created": "2026-07-14"
+}

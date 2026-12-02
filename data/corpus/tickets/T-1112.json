@@ -1,0 +1,29 @@
+{
+ "id": "T-1112",
+ "subject": "Rate limit 429 in my script",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "my script gets RLY-RATE-429 after a few hundred calls. Team plan"
+  },
+  {
+   "role": "agent",
+   "text": "On Team the limit is 300 requests per minute per token. The response includes a Retry-After header telling you how many seconds to wait, and X-RateLimit-Remaining / X-RateLimit-Reset help you pace."
+  },
+  {
+   "role": "customer",
+   "text": "can I raise it?"
+  },
+  {
+   "role": "agent",
+   "text": "Business is 1,200 per minute and Enterprise 6,000. Otherwise add backoff using Retry-After, and use pagination with limit up to 100 per page to cut calls."
+  },
+  {
+   "role": "customer",
+   "text": "will add backoff thx"
+  }
+ ],
+ "resolution": "Script exceeded 300 req/min on Team; honoring Retry-After with backoff (or upgrading for higher limits) resolves it.",
+ "created": "2026-07-14"
+}

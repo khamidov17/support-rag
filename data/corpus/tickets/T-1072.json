@@ -1,0 +1,25 @@
+{
+ "id": "T-1072",
+ "subject": "how many guests on Team",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we're on Team, can we add 15 external contractors as guests?"
+  },
+  {
+   "role": "agent",
+   "text": "Team allows up to 10 single-channel guests at no seat charge. For 15 you'd need Business, which allows up to 100 guests, each in up to 5 channels."
+  },
+  {
+   "role": "customer",
+   "text": "ok we'll think about upgrading"
+  },
+  {
+   "role": "agent",
+   "text": "Guest invites expire after 7 days, worth knowing when you send them."
+  }
+ ],
+ "resolution": "Team supports 10 single-channel guests; Business needed for 15.",
+ "created": "2026-05-28"
+}

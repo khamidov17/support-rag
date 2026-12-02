@@ -1,0 +1,29 @@
+{
+ "id": "T-1021",
+ "subject": "automation 'move task when PR merged' not firing",
+ "category": "tasks",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I set an automation to move the task to Done when PR merged. merged 3 PRs, nothing moved. GitHub is connected"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks! How are the PRs named? Does the task key (like RLY-142) appear in the PR title or only in the branch name?"
+  },
+  {
+   "role": "customer",
+   "text": "only in the branch, e.g. branch rly-142-fix-login, title is 'fix login bug'"
+  },
+  {
+   "role": "agent",
+   "text": "That's why. The automation \"Move task when PR merged\" only fires if the task key is in the PR title, not just the branch name. Rename the PR title to include the key, e.g. \"RLY-142 fix login bug\". Also remember automations count against your monthly run limit."
+  },
+  {
+   "role": "customer",
+   "text": "added key to titles, works now"
+  }
+ ],
+ "resolution": "The 'Move task when PR merged' automation only fires when the task key is in the PR title, not just the branch name. Adding the key to PR titles fixed it.",
+ "created": "2026-10-08"
+}

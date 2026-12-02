@@ -1,0 +1,25 @@
+{
+ "id": "T-1085",
+ "subject": "cant change my email",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "I need to update my email since I got married lol, but the Change button does nothing"
+  },
+  {
+   "role": "agent",
+   "text": "Congrats! Is your company using SSO to sign in to Relay?"
+  },
+  {
+   "role": "customer",
+   "text": "yes we log in with okta"
+  },
+  {
+   "role": "agent",
+   "text": "SSO-managed accounts can't change email themselves; your Admin needs to update it in your identity provider. For non-SSO accounts it's Preferences > Account security > Email > Change, and a link goes to the new address, valid 24 hours."
+  }
+ ],
+ "resolution": "Email is controlled by SSO; the customer's Admin must change it in the identity provider.",
+ "created": "2026-05-06"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T-1095",
+ "subject": "my API token stopped working",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "script that worked fine now returns unauthorized. token starts with rly_pat_"
+  },
+  {
+   "role": "agent",
+   "text": "Personal access tokens have a default expiry of 90 days (max 365). Do you remember when you created it?"
+  },
+  {
+   "role": "customer",
+   "text": "about 3 months ago"
+  },
+  {
+   "role": "agent",
+   "text": "It has likely expired. Create a new one at Preferences > Advanced > API tokens; it's shown only once so store it securely. Use the header Authorization: Bearer <token>."
+  }
+ ],
+ "resolution": "Token expired after the default 90 days; a new one was created.",
+ "created": "2026-09-02"
+}

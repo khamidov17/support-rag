@@ -1,0 +1,25 @@
+{
+ "id": "T-1061",
+ "subject": "cant upload pdf RLY-FILE-413",
+ "category": "messaging",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "RLY-FILE-413 when uploading a 60mb pdf, we're on the free plan"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-FILE-413 means the file is too large. The max file size on Free is 25 MB. Team allows 250 MB, Business 2 GB and Enterprise 5 GB."
+  },
+  {
+   "role": "customer",
+   "text": "can i compress it instead"
+  },
+  {
+   "role": "agent",
+   "text": "Compressing it below 25 MB will work. Otherwise upgrading to Team lifts the limit to 250 MB."
+  }
+ ],
+ "resolution": "File exceeded the Free plan 25 MB limit; compressing or upgrading to Team (250 MB) resolves it.",
+ "created": "2026-02-27"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "T-1110",
+ "subject": "Seat count error RLY-BILL-409",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to reduce seats from 60 to 40 and it says RLY-BILL-409"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-BILL-409 means the seat count you chose is lower than the number of active members. How many active members do you have under Admin > Members?"
+  },
+  {
+   "role": "customer",
+   "text": "52 active, plus some guests"
+  },
+  {
+   "role": "agent",
+   "text": "Deactivate at least 12 members first (member menu > Deactivate). Guests and deactivated members don't use seats. Then reduce to 40. Note that removing seats lowers the count at next renewal, with no credit for the current cycle."
+  },
+  {
+   "role": "customer",
+   "text": "got it, deactivated 12 and it saved"
+  }
+ ],
+ "resolution": "Seat count was below active members; after deactivating 12 members the reduction to 40 seats saved.",
+ "created": "2026-06-16"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "T-1013",
+  "subject": "Search not finding messages we just imported",
+  "category": "messaging",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "we just ran a big import and search can't find any of the new messages. they're visible in the channels though. is search broken?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Roughly how long ago did the import finish? Also, does searching with in:#channel find them?"
+    },
+    {
+      "role": "customer",
+      "text": "finished maybe 5 min ago, in: doesn't find them either"
+    },
+    {
+      "role": "agent",
+      "text": "Search is not broken. Search misses recent messages for up to 15 minutes after a bulk import because of reindexing lag. Wait about 15 minutes and try again."
+    },
+    {
+      "role": "customer",
+      "text": "tried again after 20 min and everything shows up. ok thanks"
+    }
+  ],
+  "resolution": "Search missed freshly imported messages because of reindexing lag, which can last up to 15 minutes after a bulk import. Messages appeared after waiting.",
+  "created": "2026-08-21"
+}

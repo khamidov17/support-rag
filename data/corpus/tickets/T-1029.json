@@ -1,0 +1,25 @@
+{
+ "id": "T-1029",
+ "subject": "incoming webhook message cut off",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our build bot posts to a channel via incoming webhook but some messages arent showing up at all"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks for reaching out. Two limits apply to incoming webhooks: the payload text can be up to 4,000 characters, and each webhook accepts at most 1 message per second. Do your failing messages come in bursts or are they long?"
+  },
+  {
+   "role": "customer",
+   "text": "both honestly, a CI run posts like 10 lines at once and some logs are long"
+  },
+  {
+   "role": "agent",
+   "text": "That explains it. Combine the lines into a single message under 4,000 characters, or space the posts at least a second apart. Setup lives under Channel settings > Integrations > Incoming webhook."
+  }
+ ],
+ "resolution": "Messages exceeded the 1 message per second per webhook limit and the 4,000 character payload cap; batching into one shorter message fixed it.",
+ "created": "2026-02-14"
+}

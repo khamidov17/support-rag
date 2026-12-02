@@ -1,0 +1,25 @@
+{
+ "id": "T-1033",
+ "subject": "getting 429s from the API",
+ "category": "api",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our script keeps getting HTTP 429 RLY-RATE-429 around the top of every minute. we are on Team"
+  },
+  {
+   "role": "agent",
+   "text": "The Team plan allows 300 requests per token per minute. Check the Retry-After header on the 429 response, which tells you how many seconds to wait, and X-RateLimit-Remaining / X-RateLimit-Reset to pace yourself."
+  },
+  {
+   "role": "customer",
+   "text": "ok so we fire about 500 in a burst"
+  },
+  {
+   "role": "agent",
+   "text": "Then spread them across the minute, or back off using Retry-After. If you need more headroom, Business is 1,200 per minute per token. Using limit=100 on list calls also cuts the number of requests."
+  }
+ ],
+ "resolution": "Burst of ~500 calls exceeded Team's 300/min limit; add pacing and honor Retry-After, or move to Business (1,200/min).",
+ "created": "2026-03-27"
+}

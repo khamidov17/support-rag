@@ -1,0 +1,25 @@
+{
+ "id": "T-1076",
+ "subject": "Switch from annual back to monthly",
+ "category": "billing",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "hi, we're on Business annual but cash flow is tight rn. can I switch to monthly billing today?"
+  },
+  {
+   "role": "agent",
+   "text": "Hi! Happy to explain. Monthly to annual switches happen immediately, but annual to monthly can only happen at renewal. Do you know when your annual term renews?"
+  },
+  {
+   "role": "customer",
+   "text": "renews in april i think. so nothing i can do until then?"
+  },
+  {
+   "role": "agent",
+   "text": "Correct. You can go to Settings & admin > Billing > Plan and change the billing interval ahead of renewal, and it will apply when the current annual term ends. Just note monthly Business is $15 per member vs $12 on annual."
+  }
+ ],
+ "resolution": "Annual-to-monthly switches only take effect at renewal; customer can schedule it under Billing > Plan.",
+ "created": "2026-02-03"
+}

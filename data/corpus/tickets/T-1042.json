@@ -1,0 +1,21 @@
+{
+ "id": "T-1042",
+ "subject": "change my login email",
+ "category": "account",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "i changed jobs, new email. how do i change it in relay"
+  },
+  {
+   "role": "agent",
+   "text": "Go to Preferences > Account security > Email > Change. We send a link to the new address, valid 24 hours. Is your login through SSO? SSO-managed accounts can't change email themselves."
+  },
+  {
+   "role": "customer",
+   "text": "no normal password. got it, clicked the link. all good"
+  }
+ ],
+ "resolution": "Email changed via Preferences > Account security > Email using the 24-hour link sent to the new address.",
+ "created": "2026-07-02"
+}

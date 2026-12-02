@@ -1,0 +1,29 @@
+{
+ "id": "T-1017",
+ "subject": "Relay notification emails going to junk, M365",
+ "category": "troubleshooting",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "none of our staff are getting relay email notifications/digests. found a few of them in junk folder. we use microsoft 365"
+  },
+  {
+   "role": "agent",
+   "text": "Thanks for the details. Are the junk messages coming from notifications@mail.relayapp.com? That's the only official sender Relay uses."
+  },
+  {
+   "role": "customer",
+   "text": "yes that address"
+  },
+  {
+   "role": "agent",
+   "text": "Then it's your Microsoft 365 filtering. Please add notifications@mail.relayapp.com to the tenant's safe senders / allow list (your M365 admin can do this in the Exchange admin center spam filter settings). After that, notification emails and digests should reach inboxes. Reminder: Relay never asks for passwords by email."
+  },
+  {
+   "role": "customer",
+   "text": "our IT added it, mail arriving in inbox now"
+  }
+ ],
+ "resolution": "Notification emails landed in spam in Microsoft 365. Adding notifications@mail.relayapp.com to the tenant's safe senders / allow list fixed it.",
+ "created": "2026-05-06"
+}

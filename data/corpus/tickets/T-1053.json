@@ -1,0 +1,25 @@
+{
+ "id": "T-1053",
+ "subject": "SSO error RLY-SSO-1007",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "trying to turn on SAML SSO with Okta and it says RLY-SSO-1007. whats that"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-SSO-1007 means your email domain isn't verified yet. Did you add the DNS TXT record (relay-verify=<token>) for the domain?"
+  },
+  {
+   "role": "customer",
+   "text": "added it like 3 hours ago"
+  },
+  {
+   "role": "agent",
+   "text": "DNS propagation can take up to 48 hours, so it may just need more time. Once the domain shows as verified, retry under Admin > Security > Single sign-on. Also make sure NameID is set to the user's email in Okta."
+  }
+ ],
+ "resolution": "Error RLY-SSO-1007 was caused by an unverified domain; the DNS TXT record needs to propagate (up to 48 hours) before SSO can be enabled.",
+ "created": "2026-04-14"
+}

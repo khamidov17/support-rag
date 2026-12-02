@@ -1,0 +1,29 @@
+{
+ "id": "T-1025",
+ "subject": "owner left company, can't reach them, need ownership",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our workspace owner quit and isn't answering anyone. I'm an admin but can't manage billing or ownership. how do we get ownership?"
+  },
+  {
+   "role": "agent",
+   "text": "Sorry to hear that. Admins can't transfer ownership, so this needs support. Is your company email domain verified for the workspace?"
+  },
+  {
+   "role": "customer",
+   "text": "not sure, we can do it"
+  },
+  {
+   "role": "agent",
+   "text": "For ownership transfer when the owner left and is unreachable, support requires domain verification plus a 7-day notice email to the old owner. If the old owner doesn't reply, ownership is transferred after day 7. Please verify the domain first and then email support@relayapp.com."
+  },
+  {
+   "role": "customer",
+   "text": "domain verified, sent the email to support"
+  }
+ ],
+ "resolution": "If the owner left and is unreachable, support requires domain verification and sends a 7-day notice email to the old owner; if there's no reply, ownership transfers after day 7.",
+ "created": "2026-11-11"
+}

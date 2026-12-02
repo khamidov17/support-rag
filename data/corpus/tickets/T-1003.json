@@ -1,0 +1,29 @@
+{
+  "id": "T-1003",
+  "subject": "SAML login keeps looping with Entra ID",
+  "category": "security-sso",
+  "messages": [
+    {
+      "role": "customer",
+      "text": "We set up SAML with Microsoft Entra ID. Test login goes to Microsoft, signs in fine, then bounces back to Relay and starts again, endless loop. No error code shown."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Let's rule out the basics first: is the ACS URL set to https://auth.relayapp.com/saml/acs/<workspace-id> and Entity ID to urn:relay:<workspace-slug>? And is the email domain verified under Settings & admin > Security > Single sign-on?"
+    },
+    {
+      "role": "customer",
+      "text": "yes all of those are right, domain verified, no clock issues either. one of our admins thinks it might be the NameID"
+    },
+    {
+      "role": "agent",
+      "text": "Good instinct. The login loop is caused by the NameID format in your Entra ID app being set to \"Persistent\". Relay needs the NameID to be the user's email, so set the NameID format to \"emailAddress\" in the Entra ID SAML attributes and claims section, then run the test again."
+    },
+    {
+      "role": "customer",
+      "text": "changed Persistent to emailAddress and login works now, no loop. thank you!"
+    }
+  ],
+  "resolution": "The Entra ID SAML login loop was caused by the NameID format being set to \"Persistent\". Setting the NameID format to \"emailAddress\" fixed it.",
+  "created": "2026-05-19"
+}

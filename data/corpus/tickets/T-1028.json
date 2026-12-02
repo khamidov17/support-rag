@@ -1,0 +1,29 @@
+{
+ "id": "T-1028",
+ "subject": "SSO setup says RLY-SSO-1007",
+ "category": "security-sso",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "Trying to turn on SAML with Okta and I get RLY-SSO-1007 when I save. What does it mean?"
+  },
+  {
+   "role": "agent",
+   "text": "RLY-SSO-1007 means the email domain isn't verified yet. Did you add the DNS TXT record (relay-verify=<token>) for your domain?"
+  },
+  {
+   "role": "customer",
+   "text": "I added it yesterday afternoon I think. like 20 hours ago"
+  },
+  {
+   "role": "agent",
+   "text": "DNS propagation can take up to 48 hours, so it may just not be visible yet. Once the record resolves, verify the domain again under Admin > Security > Single sign-on and then save the SAML config. Also check that the TXT record is on the root of the domain and the token matches exactly."
+  },
+  {
+   "role": "customer",
+   "text": "ok it went through this morning. thanks"
+  }
+ ],
+ "resolution": "The domain's DNS TXT record had not propagated yet (up to 48 hours); after it resolved the domain verified and SAML saved.",
+ "created": "2026-02-03"
+}

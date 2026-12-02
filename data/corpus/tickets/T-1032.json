@@ -1,0 +1,25 @@
+{
+ "id": "T-1032",
+ "subject": "invite link not working for new hire",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "sent an invite to our new designer 3 weeks ago and she says its expired"
+  },
+  {
+   "role": "agent",
+   "text": "Email invites expire after 14 days, so that's why. You can resend from Admin > Members. Alternatively, there's a shareable invite link (Admin > Members > Invite link), valid 7 days and up to 100 uses, which you can restrict to a verified email domain."
+  },
+  {
+   "role": "customer",
+   "text": "can I use the link for a guest too? shes a contractor"
+  },
+  {
+   "role": "agent",
+   "text": "Guests have their own invites, which expire after 7 days. Invite her as a guest from Admin > Members and she'll only see the channels she's added to."
+  }
+ ],
+ "resolution": "Invite had passed the 14-day email invite expiry; resent the invite, and guest invites should be used for contractors (7-day expiry).",
+ "created": "2026-03-18"
+}

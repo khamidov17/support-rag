@@ -1,0 +1,29 @@
+{
+ "id": "T-1016",
+ "subject": "deactivated ex-employee still shows when i type @",
+ "category": "workspace-admin",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "we deactivated Marcus yesterday (he left the company) but when I type @mar his name still pops up in autocomplete. is he still active somehow??"
+  },
+  {
+   "role": "agent",
+   "text": "Good question! Can you check Settings & admin > Members to confirm Marcus shows as deactivated?"
+  },
+  {
+   "role": "customer",
+   "text": "yes it says deactivated. just the @ thing is weird"
+  },
+  {
+   "role": "agent",
+   "text": "That's expected: deactivated members still appear in @-mention autocomplete for 24 hours after deactivation. He can't sign in and his messages stay as they are. The entry will disappear on its own after those 24 hours, no action needed. Also, deactivated members don't use a seat."
+  },
+  {
+   "role": "customer",
+   "text": "ok perfect, gone today. thanks"
+  }
+ ],
+ "resolution": "Deactivated members still appear in @-mention autocomplete for 24 hours after deactivation; this clears by itself.",
+ "created": "2026-03-10"
+}

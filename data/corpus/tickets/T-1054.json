@@ -1,0 +1,25 @@
+{
+ "id": "T-1054",
+ "subject": "incoming webhook dropping messages",
+ "category": "integrations",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "our monitoring script posts to a relay incoming webhook and some alerts never show up in the channel. we send a burst of maybe 20 at once"
+  },
+  {
+   "role": "agent",
+   "text": "Incoming webhooks accept a maximum of 1 message per second per webhook, so bursts get throttled. Also, payload text is limited to 4,000 characters per message."
+  },
+  {
+   "role": "customer",
+   "text": "ah ok. so we should space them out?"
+  },
+  {
+   "role": "agent",
+   "text": "Exactly: queue them and send at most one per second, or batch several alerts into one message under 4,000 characters. You can find the webhook under Channel settings > Integrations > Incoming webhook."
+  }
+ ],
+ "resolution": "Dropped alerts were due to the 1 message per second per webhook limit; spacing or batching messages under 4,000 characters fixes it.",
+ "created": "2026-05-06"
+}

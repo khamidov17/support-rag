@@ -1,0 +1,21 @@
+{
+ "id": "T-1048",
+ "subject": "what works offline on mobile",
+ "category": "mobile",
+ "messages": [
+  {
+   "role": "customer",
+   "text": "going on a flight, what can I do in the app offline"
+  },
+  {
+   "role": "agent",
+   "text": "The last 7 days of messages (up to 500 per channel) are cached for reading. Messages you send are queued for up to 24 hours. Tasks are read-only offline."
+  },
+  {
+   "role": "customer",
+   "text": "great"
+  }
+ ],
+ "resolution": "Explained offline caching: 7 days/500 per channel, 24 hour queue, tasks read-only.",
+ "created": "2026-09-16"
+}
