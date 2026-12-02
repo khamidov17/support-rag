@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Center Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">?</span>
+        <div>
+          <h1>Help Center Assistant</h1>
+          <p class="sub">Answers from our help articles, with sources</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="chat" aria-selected="true">Chat</button>
+        <button class="tab" role="tab" data-tab="upload" aria-selected="false">Documents</button>
+      </nav>
+      <button id="settings-btn" class="icon-btn" aria-label="Settings" title="Settings">&#9881;</button>
+    </header>
+
+    <main>
+      <section id="tab-chat" class="panel">
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="empty" id="empty">
+            <h2>How can we help?</h2>
+            <p>Ask a question about your account, billing, integrations or the API.</p>
+            <div class="suggestions" id="suggestions"></div>
+          </div>
+        </div>
+        <form id="ask-form" class="composer" autocomplete="off">
+          <input id="question" type="text" maxlength="500" placeholder="Type your question..." aria-label="Your question" required>
+          <button id="send" type="submit">Send</button>
+        </form>
+      </section>
+
+      <section id="tab-upload" class="panel hidden">
+        <div class="upload-card">
+          <h2>Add a document</h2>
+          <p class="muted">Markdown, PDF or ticket JSON. It is chunked and indexed immediately.</p>
+          <form id="upload-form">
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".md,.pdf,.json" hidden>
+              <span id="file-label">Choose a file or drop it here</span>
+            </label>
+            <button type="submit" id="upload-btn">Upload</button>
+          </form>
+          <p id="upload-status" class="muted" role="status"></p>
+        </div>
+        <div class="doc-list-head">
+          <h2>Indexed documents</h2>
+          <button id="refresh" class="link-btn" type="button">Refresh</button>
+        </div>
+        <ul id="docs" class="docs"></ul>
+      </section>
+    </main>
+  </div>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Settings</h2><button id="close-drawer" class="icon-btn" aria-label="Close">&times;</button></div>
+    <label class="field">Chunking strategy
+      <select id="strategy">
+        <option value="recursive">recursive</option>
+        <option value="fixed">fixed</option>
+        <option value="semantic">semantic</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="rerank" checked> Rerank results with a cross-encoder</label>
+    <p class="muted">Settings apply to your next question.</p>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
