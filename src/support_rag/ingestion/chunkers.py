@@ -181,6 +181,20 @@ class _PercentileSemanticChunker(SemanticChunker):
         self.percentile = percentile
         self.min_tokens = min_tokens
 
+    def _get_similarity(self, sentences):
+        """Embed every sentence once (a single batch) and use the mean of the previous
+        `similarity_window` sentence vectors as the window vector. This is ~4x cheaper than
+        chonkie's default of re-embedding each concatenated window."""
+        w = self.similarity_window
+        vecs = np.stack(self.embedding_model.embed_batch([s.text for s in sentences]))
+        vecs = vecs / np.maximum(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-12)
+        csum = np.concatenate([np.zeros((1, vecs.shape[1])), np.cumsum(vecs, axis=0)])
+        sims = []
+        for i in range(len(sentences) - w):
+            win = (csum[i + w] - csum[i]) / w
+            sims.append(float(np.dot(win, vecs[i + w]) / max(np.linalg.norm(win), 1e-12)))
+        return sims
+
     def _get_split_indices(self, similarities):
         sims = np.asarray(similarities, dtype=np.float64)
         if sims.size == 0:
@@ -191,21 +205,32 @@ class _PercentileSemanticChunker(SemanticChunker):
         return [0, *idx, len(sims) + self.similarity_window]
 
     def _split_groups(self, groups):
-        merged: list[list] = []
-        for g in groups:
-            toks = sum(s.token_count for s in g)
-            if (
-                merged
-                and sum(s.token_count for s in merged[-1]) < self.min_tokens
-                and (sum(s.token_count for s in merged[-1]) + toks <= self.chunk_size)
-            ):
-                merged[-1] = merged[-1] + g
-            else:
-                merged.append(g)
-        # trailing undersized group -> previous one if it fits
-        if len(merged) > 1 and sum(s.token_count for s in merged[-1]) < self.min_tokens:
-            if sum(s.token_count for g in merged[-2:] for s in g) <= self.chunk_size:
-                merged[-2] = merged[-2] + merged.pop()
+        def size(g):
+            return sum(s.token_count for s in g)
+
+        merged = [list(g) for g in groups]
+        changed = True
+        while changed and len(merged) > 1:
+            changed = False
+            for i, g in enumerate(merged):
+                if size(g) >= self.min_tokens:
+                    continue
+                # merge an undersized group into the smaller neighbour that still fits
+                options = [
+                    j
+                    for j in (i - 1, i + 1)
+                    if 0 <= j < len(merged) and size(merged[j]) + size(g) <= self.chunk_size
+                ]
+                if not options:
+                    continue
+                j = min(options, key=lambda k: size(merged[k]))
+                if j < i:
+                    merged[j] = merged[j] + g
+                else:
+                    merged[j] = g + merged[j]
+                del merged[i]
+                changed = True
+                break
         return super()._split_groups(merged)
 
 

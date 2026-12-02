@@ -106,15 +106,17 @@ def _clean_pdf_text(text: str) -> str:
     text = re.sub(r"(?<=[A-Za-z])-\n(?=[a-z])", "", text)
     lines = [ln.strip() for ln in text.split("\n")]
     out: list[str] = []
+    prev_len = 0  # length of the previous *original* line (wrapped lines are full width)
     for ln in lines:
         if not ln:
             out.append("")
+            prev_len = 0
             continue
-        prev = out[-1] if out else ""
-        if prev and len(prev) >= _SOFT_WRAP_MIN and not _BULLET_RE.match(ln):
-            out[-1] = prev + " " + ln
+        if out and out[-1] and prev_len >= _SOFT_WRAP_MIN and not _BULLET_RE.match(ln):
+            out[-1] = out[-1] + " " + ln
         else:
             out.append(ln)
+        prev_len = len(ln)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
