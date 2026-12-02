@@ -1,0 +1,56 @@
+[project]
+name = "support-rag"
+version = "0.1.0"
+description = "Knowledge-base RAG for customer support with citations, abstention and evals"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic-settings",
+  "psycopg[binary,pool]",
+  "pgvector",
+  "arq",
+  "redis",
+  "fastembed",
+  "pypdf",
+  "httpx",
+  "trafilatura",
+  "python-multipart",
+  "sse-starlette",
+  "anthropic",
+  "openai",
+  "google-genai",
+  "pyyaml",
+  "tiktoken",
+  "chonkie[semantic]",
+  "ranx",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "types-PyYAML"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/support_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = false
