@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     embedding_dim: int = 384
 
     chunk_strategy: str = "recursive"  # fixed | recursive | semantic
-    abstain_threshold: float = 0.0  # on the rerank score; tuned by evals
+    abstain_threshold: float = -3.0  # on the raw cross-encoder logit; provisional, tuned by evals
     top_k: int = 8
     candidates: int = 40
 
