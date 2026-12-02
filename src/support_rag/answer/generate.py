@@ -242,8 +242,12 @@ def stream_answer(
         out = flt.feed(item)
         if out:
             yield StreamEvent("token", out)
-    run.add_usage(usage.input_tokens, usage.output_tokens, usage.model or run.llm.model,
-                  usage.latency_ms or (time.perf_counter() - run.t0) * 1000)
+    run.add_usage(
+        usage.input_tokens,
+        usage.output_tokens,
+        usage.model or run.llm.model,
+        usage.latency_ms or (time.perf_counter() - run.t0) * 1000,
+    )
     text, cites, reason = _finalize(flt.full, run.hits, run.flagged)
     a = run.finish(text, cites, reason)
     if reason:

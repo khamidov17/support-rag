@@ -1,6 +1,6 @@
 """Dev/test helper: insert documents + chunks directly (no ingestion pipeline needed).
 
-    uv run python -m support_rag.retrieval.dev_seed --limit 10
+uv run python -m support_rag.retrieval.dev_seed --limit 10
 """
 
 from __future__ import annotations

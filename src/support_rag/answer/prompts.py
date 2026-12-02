@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 from __future__ import annotations
 
 import json
@@ -22,6 +23,7 @@ Style: concise and friendly, plain language, no preamble. Use numbered steps for
 Output format: the answer, then a final line
 {QUOTES_MARKER} {{"1": "short verbatim quote from source 1"}}
 with one entry per cited source number and each quote copied exactly (max 25 words) from that source. Omit the QUOTES line when replying {INSUFFICIENT_CONTEXT}."""
+
 
 def _esc(s: str) -> str:
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
