@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .common import latency_stats, mean
-from .dataset import ROOT, Question
+from .dataset import Question
 
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 JUDGE_BATCH = 10
@@ -399,5 +399,3 @@ def top_score_from_search(search_fn: Callable) -> Callable:
 
     return f
 
-
-_ = ROOT
