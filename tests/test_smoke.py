@@ -7,7 +7,7 @@ def test_healthz():
 
     c = TestClient(create_app())
     assert c.get("/healthz").json() == {"status": "ok"}
-    assert c.post("/api/ask", json={"question": "x"}).status_code == 501
+    assert c.post("/api/ask", json={"question": " "}).status_code == 422
 
 
 def test_fake_llm_stream():
