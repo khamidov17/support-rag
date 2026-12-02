@@ -102,7 +102,8 @@ def test_unsupported_extension():
 
 
 @pytest.mark.parametrize(
-    "ip", ["127.0.0.1", "10.0.0.5", "192.168.1.1", "169.254.169.254", "::1", "172.16.0.1", "0.0.0.0"]
+    "ip",
+    ["127.0.0.1", "10.0.0.5", "192.168.1.1", "169.254.169.254", "::1", "172.16.0.1", "0.0.0.0"],
 )
 def test_ssrf_blocks_private_literals(ip):
     host = f"[{ip}]" if ":" in ip else ip
@@ -151,7 +152,9 @@ def test_url_parse_and_size_cap(monkeypatch):
     big = httpx.Client(
         transport=httpx.MockTransport(
             lambda r: httpx.Response(
-                200, content=b"x" * (parsers.MAX_URL_BYTES + 10), headers={"content-type": "text/html"}
+                200,
+                content=b"x" * (parsers.MAX_URL_BYTES + 10),
+                headers={"content-type": "text/html"},
             )
         )
     )

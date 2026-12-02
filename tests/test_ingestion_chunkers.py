@@ -13,7 +13,8 @@ from support_rag.ingestion.parsers import parse_file, parse_markdown
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
-SAMPLE = """---
+SAMPLE = (
+    """---
 id: billing/change-plan
 title: Change plan
 ---
@@ -23,16 +24,21 @@ Intro paragraph about billing.
 
 ## Change plan
 
-Steps to change a plan. """ + "Sentence number one about plans. " * 60 + """
+Steps to change a plan. """
+    + "Sentence number one about plans. " * 60
+    + """
 
 ### Downgrades
 
-Downgrading takes effect at the next renewal. """ + "More downgrade detail here. " * 60 + """
+Downgrading takes effect at the next renewal. """
+    + "More downgrade detail here. " * 60
+    + """
 
 ## Invoices
 
 Invoices are emailed monthly.
 """
+)
 
 
 @pytest.fixture
@@ -79,7 +85,9 @@ def test_fixed_bounds(article):
 def test_recursive_heading_path_of_section_start():
     # a chunk that starts exactly at a section heading carries that section's path
     doc = parse_markdown(
-        "# Billing\n\n" + "Intro sentence here. " * 90 + "\n\n## Invoices\n\n"
+        "# Billing\n\n"
+        + "Intro sentence here. " * 90
+        + "\n\n## Invoices\n\n"
         + "Invoice sentence here. " * 90,
         "inv",
     )

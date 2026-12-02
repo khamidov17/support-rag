@@ -31,10 +31,13 @@ def collect_files(corpus: Path, include_injection: bool = False) -> list[Path]:
 
 def _table(rows: list[list[str]]) -> str:
     widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
-    fmt = lambda r: "  ".join(
-        c.ljust(w) if i == 0 else c.rjust(w)  # noqa: E731
-        for i, (c, w) in enumerate(zip(r, widths, strict=True))
-    )
+
+    def fmt(r: list[str]) -> str:
+        return "  ".join(
+            c.ljust(w) if i == 0 else c.rjust(w)
+            for i, (c, w) in enumerate(zip(r, widths, strict=True))
+        )
+
     sep = "  ".join("-" * w for w in widths)
     return "\n".join([fmt(rows[0]), sep, *[fmt(r) for r in rows[1:]]])
 
@@ -62,7 +65,7 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     for i, f in enumerate(files, 1):
         try:
             doc = parse_file(str(f), f.read_bytes())
-            counts = ingest_document(doc, strategies, embedder)
+            counts = ingest_document(doc, strategies, embedder, force=args.force)
             for s, n in counts.items():
                 totals[s] += n
             by_type[doc.source_type] += 1
@@ -133,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("--strategies", default=",".join(STRATEGIES))
     pi.add_argument(
         "--include-injection", action="store_true", help="also ingest data/eval/injection_docs"
+    )
+    pi.add_argument(
+        "--force", action="store_true", help="re-chunk and re-embed even if content is unchanged"
     )
     pi.set_defaults(fn=cmd_ingest)
     ps = sub.add_parser("stats", help="docs and chunks per strategy")

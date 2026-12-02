@@ -83,7 +83,8 @@ def client(database_url, fake_embedder, tmp_path, monkeypatch):
 
 def test_api_upload_sync_flow(client, conn):
     r = client.post(
-        "/api/documents?sync=true", files={"file": ("one.md", io.BytesIO(MD.encode()), "text/markdown")}
+        "/api/documents?sync=true",
+        files={"file": ("one.md", io.BytesIO(MD.encode()), "text/markdown")},
     )
     assert r.status_code == 200, r.text
     body = r.json()
@@ -100,13 +101,19 @@ def test_api_upload_sync_flow(client, conn):
 
 
 def test_api_rejects(client):
-    assert client.post(
-        "/api/documents?sync=true", files={"file": ("a.exe", io.BytesIO(b"x"), "application/x")}
-    ).status_code == 415
+    assert (
+        client.post(
+            "/api/documents?sync=true", files={"file": ("a.exe", io.BytesIO(b"x"), "application/x")}
+        ).status_code
+        == 415
+    )
     big = io.BytesIO(b"x" * (documents.MAX_UPLOAD_BYTES + 1))
-    assert client.post(
-        "/api/documents?sync=true", files={"file": ("a.md", big, "text/markdown")}
-    ).status_code == 413
+    assert (
+        client.post(
+            "/api/documents?sync=true", files={"file": ("a.md", big, "text/markdown")}
+        ).status_code
+        == 413
+    )
     assert client.post("/api/documents", json={"url": "http://127.0.0.1/x"}).status_code == 400
     assert client.get("/api/jobs/not-a-uuid").status_code == 404
 

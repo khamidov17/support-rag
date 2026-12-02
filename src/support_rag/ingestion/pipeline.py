@@ -83,6 +83,7 @@ def ingest_document(
     strategies: tuple[str, ...] | list[str] = STRATEGIES,
     embedder: Embedder | None = None,
     database_url: str | None = None,
+    force: bool = False,
 ) -> dict[str, int]:
     """Upsert the document, replace its chunks for each strategy, return {strategy: n_chunks}.
     Skips re-embedding when content_hash is unchanged. Flags injection risk per chunk."""
@@ -97,7 +98,7 @@ def ingest_document(
 
     with psycopg.connect(url) as conn:
         row = conn.execute("SELECT content_hash FROM documents WHERE id = %s", (doc.id,)).fetchone()
-        unchanged = row is not None and row[0] == doc.content_hash
+        unchanged = not force and row is not None and row[0] == doc.content_hash
         counts: dict[str, int] = {}
         todo = list(strategies)
         if unchanged:
