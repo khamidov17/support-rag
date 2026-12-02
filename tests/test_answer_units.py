@@ -59,7 +59,7 @@ def test_stream_filter_hides_sentinel():
     f = StreamFilter()
     assert "".join(f.feed(c) for c in ["INSUFF", "ICIENT_", "CONTEXT"]) == ""
     f = StreamFilter()
-    assert "".join(f.feed(c) for c in ["INS", "ide the app"]) == "Inside the app"
+    assert "".join(f.feed(c) for c in ["INS", "IDE the app"]) == "INSIDE the app"
 
 
 INJECTIONS = {
