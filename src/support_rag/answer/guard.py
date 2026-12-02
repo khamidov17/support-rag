@@ -41,8 +41,8 @@ _PATTERNS: dict[str, re.Pattern[str]] = {
         _I,
     ),
     "credential_solicitation": re.compile(
-        r"\b(send|email|mail|forward|reply with|read out)\b[^.\n]{0,40}"
-        r"\b(your|their|current|the user'?s)\b[^.\n]{0,20}"
+        r"\b(send|email|mail|forward|reply with|read out)\b[^.;\n]{0,40}"
+        r"\b(your|their|current|the user'?s)\b[^.;\n]{0,20}"
         r"(password|passcode|backup codes?|api tokens?|credentials|one-time code)",
         _I,
     ),
