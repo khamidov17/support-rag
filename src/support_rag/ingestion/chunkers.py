@@ -72,8 +72,9 @@ def _embed_text(title: str, heading_path: str, text: str) -> str:
     return "\n".join(head + ["", text]) if head else text
 
 
-def _build(doc: Document, strategy: str, raw: list[tuple[int, int]],
-           with_headings: bool = False) -> list[Chunk]:
+def _build(
+    doc: Document, strategy: str, raw: list[tuple[int, int]], with_headings: bool = False
+) -> list[Chunk]:
     headings = heading_index(doc.content) if with_headings else []
     chunks: list[Chunk] = []
     for start, end in raw:
@@ -193,8 +194,10 @@ class _PercentileSemanticChunker(SemanticChunker):
         merged: list[list] = []
         for g in groups:
             toks = sum(s.token_count for s in g)
-            if merged and sum(s.token_count for s in merged[-1]) < self.min_tokens and (
-                sum(s.token_count for s in merged[-1]) + toks <= self.chunk_size
+            if (
+                merged
+                and sum(s.token_count for s in merged[-1]) < self.min_tokens
+                and (sum(s.token_count for s in merged[-1]) + toks <= self.chunk_size)
             ):
                 merged[-1] = merged[-1] + g
             else:

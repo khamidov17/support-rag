@@ -32,8 +32,11 @@ def _annotate(doc: Document, chunks: list[Chunk]) -> None:
     for c in chunks:
         c.metadata["injection_risk"] = _scan(c.text)
         if pages:
-            hit = [p["page"] for p in pages
-                   if p["char_start"] < c.char_end and p["char_end"] > c.char_start]
+            hit = [
+                p["page"]
+                for p in pages
+                if p["char_start"] < c.char_end and p["char_end"] > c.char_start
+            ]
             c.metadata["pages"] = hit
 
 
@@ -41,7 +44,7 @@ def _embed(embedder: Embedder, chunks: list[Chunk]) -> None:
     texts = [c.metadata.get("embed_text") or c.text for c in chunks]
     for i in range(0, len(texts), EMBED_BATCH):
         vecs = embedder.embed_documents(texts[i : i + EMBED_BATCH])
-        for c, v in zip(chunks[i : i + EMBED_BATCH], vecs):
+        for c, v in zip(chunks[i : i + EMBED_BATCH], vecs, strict=True):
             c.embedding = list(v)
 
 
@@ -50,14 +53,28 @@ def _vec(v: list[float]) -> str:
 
 
 def _insert_chunks(conn: psycopg.Connection, chunks: list[Chunk]) -> None:
-    with conn.cursor() as cur, cur.copy(
-        "COPY chunks (document_id, strategy, ordinal, text, heading_path, char_start, char_end, "
-        "token_count, embedding, metadata) FROM STDIN"
-    ) as cp:
+    with (
+        conn.cursor() as cur,
+        cur.copy(
+            "COPY chunks (document_id, strategy, ordinal, text, heading_path, char_start, "
+            "char_end, "
+            "token_count, embedding, metadata) FROM STDIN"
+        ) as cp,
+    ):
         for c in chunks:
             cp.write_row(
-                (c.document_id, c.strategy, c.ordinal, c.text, c.heading_path, c.char_start,
-                 c.char_end, c.token_count, _vec(c.embedding or []), json.dumps(c.metadata))
+                (
+                    c.document_id,
+                    c.strategy,
+                    c.ordinal,
+                    c.text,
+                    c.heading_path,
+                    c.char_start,
+                    c.char_end,
+                    c.token_count,
+                    _vec(c.embedding or []),
+                    json.dumps(c.metadata),
+                )
             )
 
 
@@ -84,9 +101,13 @@ def ingest_document(
         counts: dict[str, int] = {}
         todo = list(strategies)
         if unchanged:
-            have = dict(conn.execute(
-                "SELECT strategy, count(*) FROM chunks WHERE document_id = %s GROUP BY strategy",
-                (doc.id,)).fetchall())
+            have = dict(
+                conn.execute(
+                    "SELECT strategy, count(*) FROM chunks "
+                    "WHERE document_id = %s GROUP BY strategy",
+                    (doc.id,),
+                ).fetchall()
+            )
             todo = [s for s in strategies if not have.get(s)]
             counts = {s: have[s] for s in strategies if have.get(s)}
             if not todo:
@@ -109,14 +130,23 @@ def ingest_document(
                        title=EXCLUDED.title, url=EXCLUDED.url, category=EXCLUDED.category,
                        content=EXCLUDED.content, content_hash=EXCLUDED.content_hash,
                        metadata=EXCLUDED.metadata, updated_at=now()""",
-                (doc.id, doc.source_type, doc.title, doc.url, doc.category, doc.content,
-                 doc.content_hash, json.dumps(doc.metadata)),
+                (
+                    doc.id,
+                    doc.source_type,
+                    doc.title,
+                    doc.url,
+                    doc.category,
+                    doc.content,
+                    doc.content_hash,
+                    json.dumps(doc.metadata),
+                ),
             )
             if not unchanged:  # content changed: drop strategies not requested now as well
                 conn.execute("DELETE FROM chunks WHERE document_id = %s", (doc.id,))
             for s, chunks in new.items():
-                conn.execute("DELETE FROM chunks WHERE document_id = %s AND strategy = %s",
-                             (doc.id, s))
+                conn.execute(
+                    "DELETE FROM chunks WHERE document_id = %s AND strategy = %s", (doc.id, s)
+                )
                 _insert_chunks(conn, chunks)
                 counts[s] = len(chunks)
     return {s: counts.get(s, 0) for s in strategies}

@@ -75,8 +75,11 @@ def parse_markdown(text: str, doc_id: str | None = None) -> Document:
     if not title:
         m = re.search(r"^#\s+(.+?)\s*$", body, re.M)
         title = m.group(1) if m else did.rsplit("/", 1)[-1].replace("-", " ")
-    extra = {k: (str(v) if not isinstance(v, str | int | float | bool) else v)
-             for k, v in meta.items() if k not in ("id", "title", "category")}
+    extra = {
+        k: (str(v) if not isinstance(v, str | int | float | bool) else v)
+        for k, v in meta.items()
+        if k not in ("id", "title", "category")
+    }
     return _finish(
         Document(
             id=did,
@@ -163,7 +166,10 @@ def _is_public_ip(ip: str) -> bool:
         or addr.is_multicast
         or addr.is_reserved
         or addr.is_unspecified
-        or (isinstance(addr, ipaddress.IPv4Address) and addr in ipaddress.ip_network("100.64.0.0/10"))
+        or (
+            isinstance(addr, ipaddress.IPv4Address)
+            and addr in ipaddress.ip_network("100.64.0.0/10")
+        )
     )
 
 
@@ -176,8 +182,9 @@ def assert_public_url(url: str) -> None:
     if not host:
         raise UnsafeURLError("URL has no host")
     try:
-        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80),
-                                   type=socket.SOCK_STREAM)
+        infos = socket.getaddrinfo(
+            host, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM
+        )
     except socket.gaierror as e:
         raise UnsafeURLError(f"cannot resolve host {host!r}: {e}") from e
     if not infos:
@@ -220,6 +227,10 @@ def fetch_url(url: str, client: httpx.Client | None = None) -> tuple[str, str, s
             client.close()
 
 
+def url_doc_id(url: str) -> str:
+    return "url/" + hashlib.sha1(url.encode()).hexdigest()[:12]
+
+
 def parse_url(url: str, client: httpx.Client | None = None) -> Document:
     """Fetch with httpx (SSRF-guarded), extract main text with trafilatura.
     Doc id is `url/<sha1 prefix of the URL>`."""
@@ -229,8 +240,16 @@ def parse_url(url: str, client: httpx.Client | None = None) -> Document:
     if ctype.startswith("text/plain") or "json" in ctype:
         text, title = raw, ""
     else:
-        text = trafilatura.extract(raw, url=final_url, include_links=False, include_tables=True,
-                                   output_format="markdown") or ""
+        text = (
+            trafilatura.extract(
+                raw,
+                url=final_url,
+                include_links=False,
+                include_tables=True,
+                output_format="markdown",
+            )
+            or ""
+        )
         md = trafilatura.extract_metadata(raw)
         title = (md.title if md and md.title else "") or ""
     text = text.strip()
@@ -240,7 +259,7 @@ def parse_url(url: str, client: httpx.Client | None = None) -> Document:
     if not title:
         m = re.search(r"^#\s+(.+?)\s*$", text, re.M)
         title = m.group(1) if m else (parsed.netloc + parsed.path)
-    did = "url/" + hashlib.sha1(url.encode()).hexdigest()[:12]
+    did = url_doc_id(url)
     return _finish(
         Document(
             id=did,
