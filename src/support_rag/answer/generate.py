@@ -123,6 +123,7 @@ class _Run:
             "rerank": tm["rerank_ms"],
             "generate": 0.0,
         }
+        self.top_vector: float = tm.get("top_vector", 1.0)
         self.tokens = {"input": 0, "output": 0}
         self.cost = 0.0
         self.flagged: set[int] = set()
@@ -131,6 +132,8 @@ class _Run:
         if not self.hits:
             return "no_results"
         if self.rerank and self.hits[0].score < get_settings().abstain_threshold:
+            return "low_score"
+        if not self.rerank and self.top_vector < get_settings().min_vector_similarity:
             return "low_score"
         return None
 

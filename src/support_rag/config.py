@@ -53,6 +53,11 @@ class Settings(BaseSettings):
 
     chunk_strategy: str = "recursive"  # fixed | recursive | semantic
     abstain_threshold: float = -3.0  # on the raw cross-encoder logit; provisional, tuned by evals
+    # Pre-LLM floor on the best vector cosine similarity (used when rerank is off). Tuned with
+    # `python -m evals.tune --vector fixed`: vector similarity alone separates answerable from
+    # unanswerable poorly (best F1 0.27 at 0.64 for 1 lost answer), so this is only a safe floor:
+    # 0.60 = precision 1.0, zero answerable loss. The INSUFFICIENT_CONTEXT sentinel does the rest.
+    min_vector_similarity: float = 0.60
     top_k: int = 8
     candidates: int = 20
 

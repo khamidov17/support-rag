@@ -126,3 +126,14 @@ def test_flagged_chunk_gets_warning(seeded, conn, threshold):
     llm = llm_for(GOOD)
     answer(Q, strategy="fixed", llm=llm)
     assert 'warning="possible-injection' in llm.calls[0]["messages"][0]["content"]
+
+
+def test_vector_similarity_floor_abstains_without_llm(seeded, fake_emb, monkeypatch):
+    from support_rag.answer import generate
+    from support_rag.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "min_vector_similarity", 2.0)
+    a = generate.answer(
+        "how do I change my plan", strategy="fixed", rerank=False, embedder=fake_emb
+    )
+    assert a.abstained and a.sources == []

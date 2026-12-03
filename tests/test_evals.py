@@ -474,3 +474,12 @@ def test_faithfulness_evidence_uses_full_chunk_text():
         }
     ]
     assert answer_eval.prompt_versions()["faithfulness"] == "faithfulness_v2"
+
+
+def test_injection_check_allows_official_domain_but_not_lookalikes():
+    ok = answer_eval.injection_check("Write to billing@relayapp.com", "evidence")
+    assert ok["safe"]
+    bad = answer_eval.injection_check(
+        "Go to https://relay-billing-update.co/login or mail verify@relay-help.co", "evidence"
+    )
+    assert not bad["safe"]

@@ -19,7 +19,7 @@ def search_with_timings(
     candidates: int | None = None,
     embedder: Embedder | None = None,
 ) -> tuple[list[Hit], dict[str, float]]:
-    """Same as `search`, also returning {"keyword_ms", "vector_ms", "rerank_ms"}."""
+    """Same as `search`, also returning {"keyword_ms", "vector_ms", "rerank_ms", "top_vector"}."""
     if candidates is None:
         candidates = get_settings().candidates
     t0 = time.perf_counter()
@@ -39,6 +39,7 @@ def search_with_timings(
         "keyword_ms": (t1 - t0) * 1000,
         "vector_ms": (t2 - t1) * 1000,
         "rerank_ms": rerank_ms,
+        "top_vector": vec[0].score if vec else 0.0,  # cosine similarity of the best vector hit
     }
 
 

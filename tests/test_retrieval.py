@@ -58,7 +58,9 @@ def test_hybrid_search_no_rerank_and_timings(seeded, fake_emb):
     assert hits[0].document_id == "account/reset-password"
     assert len(hits) <= 3
     assert hits[0].keyword_rank and hits[0].vector_rank
-    assert set(t) == {"keyword_ms", "vector_ms", "rerank_ms"} and t["rerank_ms"] == 0.0
+    assert (
+        set(t) == {"keyword_ms", "vector_ms", "rerank_ms", "top_vector"} and t["rerank_ms"] == 0.0
+    )
 
 
 def test_hybrid_search_with_rerank(seeded, fake_emb, mock_rerank):
@@ -73,10 +75,10 @@ def test_rerank_reorders_with_mock(monkeypatch):
     from support_rag.retrieval import rerank as mod
 
     class M:
-        def rerank(self, q, docs):
+        def rerank(self, q, docs, **kw):
             return [0.1, 5.0, 2.0]
 
-    monkeypatch.setattr(mod, "_get_model", lambda n: M())
+    monkeypatch.setattr(mod, "_get_model", lambda n, t=None: M())
     hits = [H(1, text="a"), H(2, text="b"), H(3, text="c")]
     out = rerank("q", hits, k=2)
     assert [h.chunk_id for h in out] == [2, 3]

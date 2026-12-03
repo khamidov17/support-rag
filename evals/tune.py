@@ -61,11 +61,41 @@ def recommend(recs: list[dict], min_coverage: float = 0.9) -> dict | None:
     return max(ok, key=lambda r: (round(r["f1"], 9), -r["threshold"]))
 
 
+def tune_vector(strategy: str, min_coverage: float) -> int:
+    from support_rag.retrieval.vector import search_vector
+
+    from .dataset import load_questions
+
+    recs = []
+    for q in load_questions():
+        hits = search_vector(q.question, strategy, 1)
+        recs.append({"answerable": q.answerable, "top_score": hits[0].score if hits else 0.0})
+    best = recommend(recs, min_coverage)
+    if best is None:
+        print("no threshold reaches the required coverage")
+        return 1
+    print(
+        f"strategy={strategy} n={len(recs)}\n"
+        f"MIN_VECTOR_SIMILARITY={best['threshold']:.4f}  (abstention F1={best['f1']:.3f} "
+        f"P={best['precision']:.3f} R={best['recall']:.3f}, coverage={best['coverage']:.3f})"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m evals.tune")
-    ap.add_argument("results_dir")
+    ap.add_argument("results_dir", nargs="?")
     ap.add_argument("--min-coverage", type=float, default=0.9)
+    ap.add_argument(
+        "--vector",
+        metavar="STRATEGY",
+        help="tune MIN_VECTOR_SIMILARITY on the best vector cosine score (needs the DB, no LLM)",
+    )
     a = ap.parse_args(argv)
+    if a.vector:
+        return tune_vector(a.vector, a.min_coverage)
+    if not a.results_dir:
+        ap.error("results_dir is required unless --vector is given")
     recs = load_answer_records(a.results_dir)
     if not recs:
         print("no answer records in results (run with --answers best)")

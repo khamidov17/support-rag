@@ -51,7 +51,7 @@ DOCS = {
 
 
 class WordOverlapReranker:
-    def rerank(self, query, documents):
+    def rerank(self, query, documents, batch_size=None, **kw):
         q = set(re.findall(r"\w+", query.lower()))
         return [float(len(q & set(re.findall(r"\w+", d.lower())))) for d in documents]
 
@@ -74,7 +74,7 @@ def fake_emb(monkeypatch):
 
 @pytest.fixture
 def mock_rerank(monkeypatch):
-    monkeypatch.setattr(rerank_mod, "_get_model", lambda name: WordOverlapReranker())
+    monkeypatch.setattr(rerank_mod, "_get_model", lambda name, threads=None: WordOverlapReranker())
 
 
 @pytest.fixture
