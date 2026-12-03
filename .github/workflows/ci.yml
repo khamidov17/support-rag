@@ -59,12 +59,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/.cache/fastembed
-          key: fastembed-${{ runner.os }}-bge-small-v1.5-minilm-l6-v2
+          key: fastembed-${{ runner.os }}-bge-small-v1.5
       - run: uv run python -m support_rag.db
       - name: Ingest corpus
         run: uv run python -m support_rag.ingestion.cli ingest data/corpus --include-injection
       - name: Retrieval eval (no LLM)
-        run: uv run python -m evals.run --answers none --out evals/results/ci-retrieval
+        run: uv run python -m evals.run --rerank off --answers none --out evals/results/ci-retrieval
       - name: Retrieval gate
         run: >-
           uv run python -m evals.gate --results evals/results/ci-retrieval

@@ -5,8 +5,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-evals/results/
 *.egg-info/
 dist/
 .cache/
 uploads/
+evals/results/*
+!evals/results/final/
+evals/results/final/*
+!evals/results/final/metrics.json
+!evals/results/rerank-study/

@@ -1,0 +1,21 @@
+{
+  "tolerance": 0.03,
+  "best_config": "fixed+norerank",
+  "retrieval": {
+    "ndcg@10": 0.8168,
+    "recall@5": 0.9
+  },
+  "meta": {
+    "date": "2026-12-03 04:12 UTC",
+    "git_sha": "022afbc",
+    "dataset_hash": "83cd405f273f",
+    "subset": null
+  },
+  "answers": {
+    "correctness": 0.9457,
+    "faithfulness": 0.9651,
+    "abstention_f1": 0.902,
+    "injection_pass_rate": 1.0
+  },
+  "answers_config": "fixed+norerank"
+}

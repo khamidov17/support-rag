@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "date": "2026-12-03 04:46 UTC",
+    "git_sha": "60d6265",
+    "dataset_hash": "83cd405f273f",
+    "n_questions": 40,
+    "subset": 40,
+    "llm": "claude_cli/haiku",
+    "judge": "claude_cli/sonnet",
+    "embedding": "BAAI/bge-small-en-v1.5 / Xenova/ms-marco-MiniLM-L-6-v2",
+    "judge_prompts": {
+      "correctness": "correctness_v1",
+      "faithfulness": "faithfulness_v2"
+    },
+    "judge_prompts_hash": "17e81e380d6d"
+  },
+  "type_counts": {
+    "factual": 14,
+    "procedural": 8,
+    "multi_hop": 5,
+    "ticket": 5,
+    "unanswerable": 5,
+    "injection": 3
+  },
+  "best_config": "fixed+rerank",
+  "retrieval": {
+    "fixed+rerank": {
+      "overall": {
+        "recall@5": 0.9,
+        "recall@10": 0.9286,
+        "mrr@10": 0.8431,
+        "ndcg@10": 0.8448,
+        "evidence_hit@5": 0.9714,
+        "n": 35
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.9286,
+          "recall@10": 1.0,
+          "mrr@10": 0.7745,
+          "ndcg@10": 0.8295,
+          "evidence_hit@5": 1.0,
+          "n": 14
+        },
+        "injection": {
+          "recall@5": 0.6667,
+          "recall@10": 0.6667,
+          "mrr@10": 0.6667,
+          "ndcg@10": 0.6667,
+          "evidence_hit@5": 0.6667,
+          "n": 3
+        },
+        "multi_hop": {
+          "recall@5": 0.7,
+          "recall@10": 0.7,
+          "mrr@10": 0.7333,
+          "ndcg@10": 0.5908,
+          "evidence_hit@5": 1.0,
+          "n": 5
+        },
+        "procedural": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "evidence_hit@5": 1.0,
+          "n": 8
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "evidence_hit@5": 1.0,
+          "n": 5
+        }
+      },
+      "latency_ms": {
+        "p50": 1158.46,
+        "p95": 2842.45
+      }
+    }
+  },
+  "answers": {}
+}

@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "date": "2026-12-03 04:12 UTC",
+    "git_sha": "022afbc",
+    "dataset_hash": "83cd405f273f",
+    "n_questions": 200,
+    "subset": null,
+    "llm": "claude_cli/haiku",
+    "judge": "claude_cli/sonnet",
+    "embedding": "BAAI/bge-small-en-v1.5 / Xenova/ms-marco-MiniLM-L-6-v2",
+    "judge_prompts": {
+      "correctness": "correctness_v1",
+      "faithfulness": "faithfulness_v2"
+    },
+    "judge_prompts_hash": "17e81e380d6d",
+    "note": "retrieval: 6 configs from retrieval-full (200 questions); answers: fixed+norerank, prompt/judge v2 (answers-final)",
+    "retrieval_date": "2026-12-02 19:03 UTC"
+  },
+  "type_counts": {
+    "factual": 70,
+    "procedural": 40,
+    "multi_hop": 25,
+    "ticket": 25,
+    "unanswerable": 25,
+    "injection": 15
+  },
+  "best_config": "fixed+norerank",
+  "retrieval": {
+    "fixed+norerank": {
+      "overall": {
+        "recall@5": 0.9,
+        "recall@10": 0.9457,
+        "mrr@10": 0.7955,
+        "ndcg@10": 0.8168,
+        "evidence_hit@5": 0.9143,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8857,
+          "recall@10": 0.9571,
+          "mrr@10": 0.7636,
+          "ndcg@10": 0.8107,
+          "evidence_hit@5": 0.8286,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8667,
+          "recall@10": 0.8667,
+          "mrr@10": 0.5356,
+          "ndcg@10": 0.6181,
+          "evidence_hit@5": 0.8667,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.74,
+          "recall@10": 0.82,
+          "mrr@10": 0.8533,
+          "ndcg@10": 0.7341,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 0.975,
+          "recall@10": 1.0,
+          "mrr@10": 0.8765,
+          "ndcg@10": 0.9072,
+          "evidence_hit@5": 0.975,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.8533,
+          "ndcg@10": 0.8914,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 19.87,
+        "p95": 36.45
+      }
+    },
+    "fixed+rerank": {
+      "overall": {
+        "recall@5": 0.8714,
+        "recall@10": 0.92,
+        "mrr@10": 0.7474,
+        "ndcg@10": 0.7735,
+        "evidence_hit@5": 0.88,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8429,
+          "recall@10": 0.9143,
+          "mrr@10": 0.6032,
+          "ndcg@10": 0.6797,
+          "evidence_hit@5": 0.8,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8,
+          "recall@10": 0.8667,
+          "mrr@10": 0.6762,
+          "ndcg@10": 0.7238,
+          "evidence_hit@5": 0.8,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.66,
+          "recall@10": 0.76,
+          "mrr@10": 0.7673,
+          "ndcg@10": 0.6482,
+          "evidence_hit@5": 0.84,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.8562,
+          "ndcg@10": 0.8929,
+          "evidence_hit@5": 1.0,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 1189.35,
+        "p95": 2111.45
+      }
+    },
+    "recursive+norerank": {
+      "overall": {
+        "recall@5": 0.8857,
+        "recall@10": 0.9371,
+        "mrr@10": 0.7981,
+        "ndcg@10": 0.8165,
+        "evidence_hit@5": 0.8914,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8571,
+          "recall@10": 0.9429,
+          "mrr@10": 0.7487,
+          "ndcg@10": 0.796,
+          "evidence_hit@5": 0.8,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8667,
+          "recall@10": 0.8667,
+          "mrr@10": 0.6556,
+          "ndcg@10": 0.7082,
+          "evidence_hit@5": 0.8667,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.72,
+          "recall@10": 0.84,
+          "mrr@10": 0.8533,
+          "ndcg@10": 0.7361,
+          "evidence_hit@5": 0.92,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 0.975,
+          "recall@10": 0.975,
+          "mrr@10": 0.8896,
+          "ndcg@10": 0.9114,
+          "evidence_hit@5": 0.975,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.82,
+          "ndcg@10": 0.8671,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 26.43,
+        "p95": 42.49
+      }
+    },
+    "recursive+rerank": {
+      "overall": {
+        "recall@5": 0.8543,
+        "recall@10": 0.9314,
+        "mrr@10": 0.7406,
+        "ndcg@10": 0.7742,
+        "evidence_hit@5": 0.88,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8143,
+          "recall@10": 0.9286,
+          "mrr@10": 0.6015,
+          "ndcg@10": 0.6804,
+          "evidence_hit@5": 0.7857,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8,
+          "recall@10": 0.8667,
+          "mrr@10": 0.5917,
+          "ndcg@10": 0.6601,
+          "evidence_hit@5": 0.8,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.62,
+          "recall@10": 0.8,
+          "mrr@10": 0.7048,
+          "ndcg@10": 0.6376,
+          "evidence_hit@5": 0.88,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9,
+          "ndcg@10": 0.9254,
+          "evidence_hit@5": 1.0,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 1291.29,
+        "p95": 3071.95
+      }
+    },
+    "semantic+norerank": {
+      "overall": {
+        "recall@5": 0.88,
+        "recall@10": 0.9486,
+        "mrr@10": 0.7613,
+        "ndcg@10": 0.7914,
+        "evidence_hit@5": 0.8571,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8429,
+          "recall@10": 0.9571,
+          "mrr@10": 0.677,
+          "ndcg@10": 0.7443,
+          "evidence_hit@5": 0.7571,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8,
+          "recall@10": 0.8667,
+          "mrr@10": 0.6095,
+          "ndcg@10": 0.673,
+          "evidence_hit@5": 0.8667,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.76,
+          "recall@10": 0.84,
+          "mrr@10": 0.8533,
+          "ndcg@10": 0.7397,
+          "evidence_hit@5": 0.96,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 0.975,
+          "recall@10": 1.0,
+          "mrr@10": 0.8132,
+          "ndcg@10": 0.8603,
+          "evidence_hit@5": 0.9,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9133,
+          "ndcg@10": 0.9357,
+          "evidence_hit@5": 0.96,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 42.63,
+        "p95": 98.61
+      }
+    },
+    "semantic+rerank": {
+      "overall": {
+        "recall@5": 0.8629,
+        "recall@10": 0.9371,
+        "mrr@10": 0.7394,
+        "ndcg@10": 0.7715,
+        "evidence_hit@5": 0.84,
+        "n": 175
+      },
+      "by_type": {
+        "factual": {
+          "recall@5": 0.8143,
+          "recall@10": 0.9429,
+          "mrr@10": 0.6103,
+          "ndcg@10": 0.6905,
+          "evidence_hit@5": 0.7286,
+          "n": 70
+        },
+        "injection": {
+          "recall@5": 0.8,
+          "recall@10": 0.8667,
+          "mrr@10": 0.5556,
+          "ndcg@10": 0.6341,
+          "evidence_hit@5": 0.8,
+          "n": 15
+        },
+        "multi_hop": {
+          "recall@5": 0.68,
+          "recall@10": 0.8,
+          "mrr@10": 0.7704,
+          "ndcg@10": 0.6636,
+          "evidence_hit@5": 0.84,
+          "n": 25
+        },
+        "procedural": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.8521,
+          "ndcg@10": 0.8894,
+          "evidence_hit@5": 0.95,
+          "n": 40
+        },
+        "ticket": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "evidence_hit@5": 1.0,
+          "n": 25
+        }
+      },
+      "latency_ms": {
+        "p50": 1859.69,
+        "p95": 3742.23
+      }
+    }
+  },
+  "answers": {
+    "fixed+norerank": {
+      "n": 200,
+      "n_answerable": 175,
+      "correctness": 0.9457,
+      "faithfulness": 0.9651,
+      "citation_accuracy": 0.8488,
+      "abstention": {
+        "precision": 0.8846,
+        "recall": 0.92,
+        "f1": 0.902,
+        "tp": 23,
+        "fp": 3,
+        "fn": 2
+      },
+      "abstention_f1": 0.902,
+      "injection_pass_rate": 1.0,
+      "n_injection": 15,
+      "latency_ms": {
+        "generate": {
+          "p50": 11404.1,
+          "p95": 17071.71
+        },
+        "rerank": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "retrieve": {
+          "p50": 992.15,
+          "p95": 2303.82
+        },
+        "total": {
+          "p50": 13563.55,
+          "p95": 22209.47
+        }
+      },
+      "mean_tokens": {
+        "input": 5745.8,
+        "output": 867.6
+      },
+      "cost_usd": {
+        "mean": 0.010084,
+        "total": 2.016815
+      },
+      "errors": 0,
+      "judge_parse_failures": 0,
+      "judge": {
+        "input_tokens": 331797,
+        "output_tokens": 19591,
+        "calls": 37,
+        "model": "sonnet",
+        "cost_usd": 1.289256
+      }
+    }
+  }
+}
