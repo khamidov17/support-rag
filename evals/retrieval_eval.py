@@ -100,9 +100,14 @@ def run_config(
     """One record per answerable question."""
     search_fn = search_fn or default_search_fn()
     recs = []
-    for q in questions:
-        if not q.answerable:
-            continue
+    answerable = [q for q in questions if q.answerable]
+    started = time.perf_counter()
+    for i, q in enumerate(answerable, 1):
+        if i == 1 or i % 25 == 0 or i == len(answerable):
+            print(
+                f"  [{config.name}] {i}/{len(answerable)} ({time.perf_counter() - started:.0f}s)",
+                flush=True,
+            )
         t0 = time.perf_counter()
         hits, timings = search_fn(q.question, config.strategy, K, config.rerank)
         lat = (time.perf_counter() - t0) * 1000

@@ -47,12 +47,14 @@ class Settings(BaseSettings):
 
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_max_chars: int = 1200  # ~256 tokens: cross-encoder cost grows with passage length
+    rerank_threads: int | None = None  # None = onnxruntime default (all cores)
     embedding_dim: int = 384
 
     chunk_strategy: str = "recursive"  # fixed | recursive | semantic
     abstain_threshold: float = -3.0  # on the raw cross-encoder logit; provisional, tuned by evals
     top_k: int = 8
-    candidates: int = 40
+    candidates: int = 20
 
     model_prices: dict[str, tuple[float, float]] = Field(default_factory=lambda: dict(MODEL_PRICES))
 

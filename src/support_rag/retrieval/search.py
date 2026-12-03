@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import time
 
+from ..config import get_settings
 from ..embeddings import Embedder
 from ..types import Hit
 from . import rerank as rerank_mod
@@ -15,10 +16,12 @@ def search_with_timings(
     strategy: str,
     k: int = 8,
     rerank: bool = True,
-    candidates: int = 40,
+    candidates: int | None = None,
     embedder: Embedder | None = None,
 ) -> tuple[list[Hit], dict[str, float]]:
     """Same as `search`, also returning {"keyword_ms", "vector_ms", "rerank_ms"}."""
+    if candidates is None:
+        candidates = get_settings().candidates
     t0 = time.perf_counter()
     kw = search_keyword(query, strategy, candidates)
     t1 = time.perf_counter()
@@ -44,7 +47,7 @@ def search(
     strategy: str,
     k: int = 8,
     rerank: bool = True,
-    candidates: int = 40,
+    candidates: int | None = None,
     embedder: Embedder | None = None,
 ) -> list[Hit]:
     """Hybrid: RRF(top-`candidates` keyword + vector), then optional cross-encoder rerank to k.
