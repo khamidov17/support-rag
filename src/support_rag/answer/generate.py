@@ -109,7 +109,7 @@ class _Run:
         s = get_settings()
         self.query = query
         self.strategy = strategy or s.chunk_strategy
-        self.rerank = True if rerank is None else rerank
+        self.rerank = s.rerank if rerank is None else rerank
         self.llm = llm
         self.embedder = embedder
         self.t0 = time.perf_counter()

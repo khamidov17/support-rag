@@ -78,8 +78,12 @@ def mock_rerank(monkeypatch):
 
 
 @pytest.fixture
-def seeded(conn, pool, fake_emb, mock_rerank):
-    """Three documents in strategy 'fixed'. Returns {document_id: [chunk ids]}."""
+def seeded(conn, pool, fake_emb, mock_rerank, monkeypatch):
+    """Three documents in strategy 'fixed'. Returns {document_id: [chunk ids]}.
+    Tests exercise the rerank path with the word-overlap mock; the vector floor is disabled
+    because FakeEmbedder similarities are meaningless."""
+    monkeypatch.setattr(get_settings(), "rerank", True)
+    monkeypatch.setattr(get_settings(), "min_vector_similarity", -1.0)
     return {
         did: insert_document(did, title, chunks, fake_emb, strategy="fixed")
         for did, (title, chunks) in DOCS.items()

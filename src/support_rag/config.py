@@ -51,7 +51,8 @@ class Settings(BaseSettings):
     rerank_threads: int | None = None  # None = onnxruntime default (all cores)
     embedding_dim: int = 384
 
-    chunk_strategy: str = "recursive"  # fixed | recursive | semantic
+    chunk_strategy: str = "fixed"  # fixed | recursive | semantic; best measured nDCG@10
+    rerank: bool = False  # cross-encoder rerank lowered nDCG@10 in every config (see README)
     abstain_threshold: float = -3.0  # on the raw cross-encoder logit; provisional, tuned by evals
     # Pre-LLM floor on the best vector cosine similarity (used when rerank is off). Tuned with
     # `python -m evals.tune --vector fixed`: vector similarity alone separates answerable from
