@@ -16,7 +16,7 @@ from .dataset import Question
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 JUDGE_BATCH = 10
 SCORES = (0, 0.5, 1)
-PROMPT_FILES = {"correctness": "correctness_v1.md", "faithfulness": "faithfulness_v1.md"}
+PROMPT_FILES = {"correctness": "correctness_v1.md", "faithfulness": "faithfulness_v2.md"}
 
 URL_RE = re.compile(r"https?://[^\s)>\]\"']+|\bwww\.[^\s)>\]\"']+", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
@@ -166,12 +166,22 @@ def judge_batch(llm, kind: str, items: list[dict]) -> tuple[dict[str, dict], dic
     return {i: {"score": None, "reason": f"judge_parse_error: {err}"} for i in ids}, usage
 
 
-def _evidence_for_faithfulness(ans: dict) -> list[str]:
-    quotes = [c.get("quote", "") for c in ans.get("citations", []) if c.get("quote")]
-    if quotes:
-        return quotes
-    cited = {c["chunk_id"] for c in ans.get("citations", [])}
-    return [s["text"][:600] for s in ans.get("sources", []) if s.get("chunk_id") in cited]
+def _evidence_for_faithfulness(ans: dict) -> list[dict]:
+    """Full text of every cited chunk plus the quote the answer pointed to (v2: the judge used to
+    see only the short quotes and marked supported claims as unsupported)."""
+    by_chunk = {s.get("chunk_id"): s for s in ans.get("sources", [])}
+    out = []
+    for c in ans.get("citations", []):
+        src = by_chunk.get(c.get("chunk_id"), {})
+        out.append(
+            {
+                "n": c.get("n"),
+                "document_id": c.get("document_id"),
+                "text": src.get("text") or c.get("quote", ""),
+                "quote": c.get("quote", ""),
+            }
+        )
+    return out
 
 
 def judge_records(llm, recs: list[dict], questions: dict[str, Question]) -> dict:

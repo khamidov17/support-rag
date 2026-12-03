@@ -454,3 +454,23 @@ def test_report_renders_all_sections():
     assert "| fixed+norerank |" in md  # not highlighted
     metrics["answers"] = {}
     assert "Not run" in report.render_report(metrics)
+
+
+def test_faithfulness_evidence_uses_full_chunk_text():
+    ans = {
+        "citations": [{"n": 2, "document_id": "d/a", "chunk_id": 7, "quote": "short quote"}],
+        "sources": [
+            {"chunk_id": 6, "text": "other"},
+            {"chunk_id": 7, "text": "the full chunk text, with short quote inside"},
+        ],
+    }
+    ev = answer_eval._evidence_for_faithfulness(ans)
+    assert ev == [
+        {
+            "n": 2,
+            "document_id": "d/a",
+            "text": "the full chunk text, with short quote inside",
+            "quote": "short quote",
+        }
+    ]
+    assert answer_eval.prompt_versions()["faithfulness"] == "faithfulness_v2"
