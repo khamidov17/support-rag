@@ -5,7 +5,7 @@
   const SUGGESTIONS = ["How do I reset my password?", "How do I cancel my subscription?", "What are the API rate limits?"];
 
   // ---- settings (persisted when storage is available) ----
-  const settings = { strategy: "recursive", rerank: true };
+  const settings = { strategy: "fixed", rerank: false };
   try { Object.assign(settings, JSON.parse(localStorage.getItem("rag-settings") || "{}")); } catch (e) { /* ignore */ }
   $("strategy").value = settings.strategy; $("rerank").checked = !!settings.rerank;
   function saveSettings() {
