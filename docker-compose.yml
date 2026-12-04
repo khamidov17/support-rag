@@ -35,7 +35,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
-    volumes: [uploads:/data/uploads]
+    volumes: [uploads:/data/uploads, "./data:/app/data:ro"]
   worker:
     build: .
     command: arq support_rag.worker.WorkerSettings

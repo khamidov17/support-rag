@@ -86,7 +86,7 @@ flowchart LR
 ## Quickstart
 
 ```bash
-cp .env.example .env                  # set LLM_PROVIDER and the matching key
+cp .env.example .env                  # add ANTHROPIC_API_KEY (or switch LLM_PROVIDER + key)
 docker compose up -d --build          # db, redis, api, worker
 docker compose exec api python -m support_rag.db   # apply migrations (once)
 docker compose exec api python -m support_rag.ingestion.cli ingest data/corpus --include-injection
@@ -113,7 +113,7 @@ make eval-answers                     # needs an LLM (see below)
 | `anthropic` | `ANTHROPIC_API_KEY` | default in Docker; `LLM_MODEL=claude-haiku-5-5` |
 | `openai` | `OPENAI_API_KEY` | e.g. `gpt-4o-mini` |
 | `gemini` | `GEMINI_API_KEY` | e.g. `gemini-2.5-flash` |
-| `claude_cli` | the `claude` CLI, logged in | local only (no key); used for the numbers above |
+| `claude_cli` | the `claude` CLI, logged in | local only, not available inside Docker (no key); used for the numbers above. Use the no-Docker flow below with `LLM_PROVIDER=claude_cli LLM_MODEL=haiku` |
 
 The judge is configured separately with `JUDGE_PROVIDER` / `JUDGE_MODEL`. Embeddings (`bge-small-en-v1.5`) and the optional reranker run locally through fastembed and need no key.
 
